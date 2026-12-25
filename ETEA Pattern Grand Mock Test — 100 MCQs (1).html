@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETEA Pattern Grand Mock Test — 100 MCQs</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e6eef5 100%);
+      min-height: 100vh;
+    }
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', system-ui, sans-serif;
+      direction: rtl;
+      line-height: 2;
+    }
+    .timer-bar-transition {
+      transition: width 0.25s linear, background-color 0.25s ease;
+    }
+    .opt-btn {
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .urgent-pulse {
+      animation: pulseUrgent 0.6s infinite;
+    }
+    .ring-transition {
+      transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Top Header -->
+  <header class="bg-[#0c2340] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center font-extrabold text-sm shrink-0 shadow">
+          ET
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">ETEA Pattern Grand Mock Test</h1>
+          <p class="text-[11px] text-slate-300 truncate">100 MCQs • Teaching Jobs Preparation</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://youtube.com/@zahooralimehdi?si=6GBrwnXCgtx3CuTj" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm" title="Zahoor Ali Mehdi YouTube Channel">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span class="hidden sm:inline">Zahoor Ali Mehdi</span>
+        </a>
+        <button id="soundToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition" title="Toggle timer sound">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline" id="soundLabel">Sound On</span>
+        </button>
+        <button id="homeBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium transition">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-5 sm:py-7">
+
+    <!-- START / SETUP SCREEN -->
+    <section id="startScreen" class="space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200 mb-2">
+              PST • CT • SST • AT • TT • DM
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0c2340]">100 Marks Grand Mock Test</h2>
+            <p class="text-sm text-slate-600 mt-1">Khan Info pattern based on saved mock test pages + additional ETEA-style MCQs.</p>
+          </div>
+          <div class="bg-[#0c2340] text-white rounded-xl px-4 py-3 text-center shrink-0">
+            <div class="text-2xl font-extrabold leading-none">100</div>
+            <div class="text-[11px] text-slate-300 mt-1 uppercase tracking-wider">Total Marks</div>
+          </div>
+        </div>
+
+        <!-- Time Division Reference Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+            <div class="text-xs font-semibold text-emerald-800 uppercase tracking-wide">Fast Drill Mode</div>
+            <div class="text-lg font-extrabold text-emerald-900 mt-0.5">10 sec / MCQ</div>
+            <div class="text-xs text-emerald-700 mt-0.5">100 MCQs = 16 min 40 sec</div>
+          </div>
+          <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5">
+            <div class="text-xs font-semibold text-sky-800 uppercase tracking-wide">2-Hour Test (120 min)</div>
+            <div class="text-lg font-extrabold text-sky-900 mt-0.5">72 sec / MCQ</div>
+            <div class="text-xs text-sky-700 mt-0.5">1 min 12 sec per question</div>
+          </div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
+            <div class="text-xs font-semibold text-amber-800 uppercase tracking-wide">ETEA Paper (150 min)</div>
+            <div class="text-lg font-extrabold text-amber-900 mt-0.5">90 sec / MCQ</div>
+            <div class="text-xs text-amber-700 mt-0.5">1 min 30 sec per question</div>
+          </div>
+        </div>
+
+        <!-- Timer Selection (Side by Side: 10s vs 2 Hours) -->
+        <div class="mb-5">
+          <div class="text-center mb-3">
+            <h3 class="urdu-text text-lg font-bold text-[#0c2340]">ٹیسٹ شروع کرنے کے لیے آپ کیا چاہتے ہیں؟</h3>
+            <p class="text-xs text-slate-500">Select your preferred test mode below</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="timerModeGroup">
+            <button type="button" data-mode="perq10" data-timer="10" class="timer-choice rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 p-4 text-left transition shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-extrabold text-base">⏱ 10 Seconds / Question</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Fast Mode</span>
+              </div>
+              <div class="urdu-text text-sm text-emerald-800">ہر سوال کے لیے 10 سیکنڈ کا ٹائمر (تیز پریکٹس)</div>
+              <div class="text-[11px] text-emerald-700 mt-1">100 MCQs ≈ 16 min 40 sec total</div>
+            </button>
+            <button type="button" data-mode="exam2h" data-timer="7200" class="timer-choice rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-[#0c2340] p-4 text-left transition shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-extrabold text-base">🕒 2 Hours Full Exam</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#0c2340] text-white text-[10px] font-bold">Auto-Close</span>
+              </div>
+              <div class="urdu-text text-sm text-slate-700">2 گھنٹے کا مکمل ٹیسٹ (وقت ختم ہونے پر خود بند ہوگا)</div>
+              <div class="text-[11px] text-slate-500 mt-1">120:00 total countdown • avg. 72 sec / MCQ</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Selection -->
+        <div class="mb-5">
+          <label class="block text-sm font-bold text-slate-700 mb-2">Choose Section</label>
+          <div class="flex flex-wrap gap-2" id="sectionFilterGroup"></div>
+        </div>
+
+        <!-- Options Toggles -->
+        <div class="flex flex-wrap items-center gap-4 mb-6 text-sm text-slate-700">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="shuffleToggle" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>Shuffle questions</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="autoNextToggle" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>Auto-next after answer/timeout</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="showExpToggle" type="checkbox" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>Show short explanation</span>
+          </label>
+        </div>
+
+        <button id="startBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+          <span>Start Test Now</span>
+          <span id="startCountBadge" class="px-2 py-0.5 rounded-md bg-white/20 text-xs">100 MCQs</span>
+        </button>
+      </div>
+
+      <!-- YouTube Channel Banner -->
+      <div class="bg-white rounded-2xl border border-red-200 shadow-sm p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">Zahoor Ali Mehdi — YouTube Channel</div>
+            <div class="text-xs text-slate-600">Watch ETEA / NTS / MCQs preparation videos & subscribe for updates.</div>
+          </div>
+        </div>
+        <a href="https://youtube.com/@zahooralimehdi?si=6GBrwnXCgtx3CuTj" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold text-center transition shadow-sm shrink-0 urdu-text">
+          مزید ویڈیو کے لیے یہاں کلک کریں
+        </a>
+      </div>
+
+      <!-- Urdu Quick Summary Note -->
+      <div class="bg-white/80 rounded-2xl border border-slate-200 p-4 text-right urdu-text text-sm text-slate-700">
+        اس مکمل ماک ٹیسٹ میں انگلش، سائنس، میتھس، پاک اسٹڈیز، اسلامیات، ہسٹری اور پیڈاگاژی کے 100 سوالات شامل ہیں۔ اوپر سے آپ <strong>10 سیکنڈ فی سوال</strong> یا <strong>2 گھنٹے (خودکار بند)</strong> کا موڈ منتخب کر سکتے ہیں۔
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden space-y-4">
+      <!-- Top Status Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="sectionBadge" class="px-2.5 py-1 rounded-full bg-[#0c2340] text-white text-xs font-semibold">English</span>
+            <span id="progressText" class="text-sm font-bold text-slate-700">Question 1 / 100</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+              ✓ <span id="liveCorrect">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+              ✗ <span id="liveWrong">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200">
+              ⏱ <span id="liveTimeout">0</span>
+            </span>
+            <button id="pauseBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              Pause
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Display Row -->
+        <div id="timerContainer" class="flex items-center gap-3">
+          <div id="timerRingWrap" class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+            <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#e2e8f0" stroke-width="4" />
+              <circle id="timerRing" class="ring-transition" cx="22" cy="22" r="18" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" />
+            </svg>
+            <span id="timerNumber" class="absolute text-sm font-extrabold text-slate-800">7</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center text-[11px] font-semibold text-slate-500 mb-1">
+              <span id="timerStatusLabel">Time left to answer</span>
+              <span id="totalElapsedLabel">Elapsed: 00:00</span>
+            </div>
+            <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="timerBar" class="timer-bar-transition h-full bg-emerald-600 rounded-full" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="mt-3 flex items-center gap-2">
+          <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-[#0c2340] rounded-full transition-all duration-300" style="width: 1%"></div>
+          </div>
+          <span id="overallProgressPct" class="text-[11px] font-semibold text-slate-500 w-9 text-right">1%</span>
+        </div>
+      </div>
+
+      <!-- Pause Banner -->
+      <div id="pauseBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 text-center space-y-3">
+        <div class="text-base font-bold text-amber-900">Test Paused</div>
+        <p class="text-xs text-amber-800">Timer is paused. Resume whenever you are ready.</p>
+        <button id="resumeBtn" type="button" class="px-6 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold transition">
+          Resume Test
+        </button>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-5">
+          Loading question...
+        </h3>
+
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback Box -->
+        <div id="feedbackBox" class="hidden mt-5 rounded-xl p-4 border text-sm">
+          <div id="feedbackTitle" class="font-bold mb-1"></div>
+          <div id="feedbackDesc" class="text-slate-700"></div>
+        </div>
+
+        <!-- Action Row -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button id="finishEarlyBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition">
+            Finish & View Scoreboard
+          </button>
+          <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#0c2340] hover:bg-[#16365f] text-white text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultScreen" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 text-3xl font-extrabold mb-3" id="resultGradeEmoji">🎯</div>
+          <h2 class="text-2xl font-extrabold text-[#0c2340]">Test Completed!</h2>
+          <p id="resultSubtitle" class="text-sm text-slate-600 mt-1">Here is your complete performance breakdown.</p>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+          <div class="bg-slate-50 rounded-xl p-3.5 text-center border border-slate-200">
+            <div class="text-2xl font-extrabold text-[#0c2340]" id="resScore">0 / 100</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Score</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 text-center border border-slate-200">
+            <div class="text-2xl font-extrabold text-sky-700" id="resPct">0%</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Percentage</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-3.5 text-center border border-emerald-200">
+            <div class="text-2xl font-extrabold text-emerald-700" id="resCorrect">0</div>
+            <div class="text-[11px] font-semibold text-emerald-700 mt-0.5">Correct</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3.5 text-center border border-rose-200">
+            <div class="text-2xl font-extrabold text-rose-700" id="resWrong">0</div>
+            <div class="text-[11px] font-semibold text-rose-700 mt-0.5">Wrong</div>
+          </div>
+          <div class="bg-amber-50 rounded-xl p-3.5 text-center border border-amber-200 col-span-2 sm:col-span-1">
+            <div class="text-2xl font-extrabold text-amber-700" id="resTimeout">0</div>
+            <div class="text-[11px] font-semibold text-amber-700 mt-0.5">Timed Out</div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500 text-center mb-5" id="resTimeSummary">Total Time: 00:00</div>
+
+        <!-- Section Breakdown -->
+        <div class="mb-6">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Section-wise Scoreboard</h3>
+          <div id="sectionBreakdown" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-3 justify-center">
+          <button id="retakeBtn" type="button" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            Retake Same Test
+          </button>
+          <button id="retryWrongBtn" type="button" class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold transition hidden">
+            Practice Missed MCQs
+          </button>
+          <button id="backToMenuBtn" type="button" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition">
+            Back to Menu
+          </button>
+          <a href="https://youtube.com/@zahooralimehdi?si=6GBrwnXCgtx3CuTj" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition inline-flex items-center gap-1.5">
+            <span>▶</span>
+            <span>Subscribe: Zahoor Ali Mehdi</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-bold text-slate-900">Answer Review</h3>
+          <div class="flex gap-2">
+            <button type="button" data-review="missed" class="review-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c2340] text-white">Missed Only</button>
+            <button type="button" data-review="all" class="review-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">All Questions</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Persistent Bottom YouTube Button -->
+    <div class="pt-4 pb-2 text-center">
+      <a href="https://youtube.com/@zahooralimehdi?si=6GBrwnXCgtx3CuTj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md transition">
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span class="urdu-text text-base">مزید ویڈیو کے لیے یہاں کلک کریں</span>
+      </a>
+      <p class="text-[11px] text-slate-500 mt-1.5">Zahoor Ali Mehdi — YouTube Channel</p>
+    </div>
+  </main>
+
+  <script>
+    // 100 Unique ETEA Pattern MCQs (from Khan Info Pages 1-7 + ETEA-level additions)
+    // Schema: { id, sec, q, opts: [A, B, C, D], a: 0..3, exp }
+    const QUESTIONS = [
+      // ===================== ENGLISH (16) =====================
+      { id: 1, sec: "English", q: "Choose the abstract noun from the following:", opts: ["Book", "Freedom", "Lahore", "Teacher"], a: 1, exp: "Freedom names an idea/state that cannot be touched physically." },
+      { id: 2, sec: "English", q: "Choose the correct plural of \"Child\":", opts: ["Childs", "Childes", "Children", "Childrens"], a: 2, exp: "Child has the irregular plural form 'children'." },
+      { id: 3, sec: "English", q: "Complete the sentence: She is good ___ mathematics.", opts: ["in", "at", "on", "for"], a: 1, exp: "The correct preposition with 'good' for a skill or subject is 'at'." },
+      { id: 4, sec: "English", q: "Identify the proper noun in: \"The boy visited Peshawar last week.\"", opts: ["boy", "visited", "week", "Peshawar"], a: 3, exp: "Peshawar is the specific name of a city, so it is a proper noun." },
+      { id: 5, sec: "English", q: "Identify the adverb in: \"She speaks politely to everyone.\"", opts: ["She", "speaks", "politely", "everyone"], a: 2, exp: "Politely describes how she speaks (modifies the verb 'speaks')." },
+      { id: 6, sec: "English", q: "Choose the correct past participle of \"Write\":", opts: ["Writed", "Written", "Wrote", "Writing"], a: 1, exp: "Write – wrote – written (3rd form / past participle)." },
+      { id: 7, sec: "English", q: "Choose the synonym of \"Brave\":", opts: ["Coward", "Fearful", "Courageous", "Weak"], a: 2, exp: "Courageous means showing courage, just like brave." },
+      { id: 8, sec: "English", q: "Choose the antonym of \"Ancient\":", opts: ["Old", "Antique", "Modern", "Historic"], a: 2, exp: "Ancient means very old; its opposite is modern." },
+      { id: 9, sec: "English", q: "Identify the compound noun in: \"The bedroom is clean and bright.\"", opts: ["Clean", "Bedroom", "Bright", "The"], a: 1, exp: "Bedroom combines two nouns (bed + room) into one compound noun." },
+      { id: 10, sec: "English", q: "Choose the correct feminine form of \"nephew\":", opts: ["Niece", "Cousin", "Sister", "Aunt"], a: 0, exp: "The feminine counterpart of nephew is niece." },
+      { id: 11, sec: "English", q: "Choose the correctly spelled word:", opts: ["Recieve", "Receive", "Receeve", "Receiv"], a: 1, exp: "Follow the rule: 'i' before 'e' except after 'c' → receive." },
+      { id: 12, sec: "English", q: "Choose the correct collective noun: \"a ___ of people\"", opts: ["herd", "crowd", "bunch", "flock"], a: 1, exp: "A group of people gathered together is called a crowd." },
+      { id: 13, sec: "English", q: "Complete the sentence: \"He is senior ___ me in service.\"", opts: ["from", "than", "to", "of"], a: 2, exp: "Latin comparatives like senior, junior, superior take 'to'." },
+      { id: 14, sec: "English", q: "Choose the correct conjunction: He is poor ___ he is honest.", opts: ["and", "but", "or", "so"], a: 1, exp: "'But' joins two contrasting ideas." },
+      { id: 15, sec: "English", q: "Choose the word in which the letter \"K\" is silent:", opts: ["Kitchen", "Knowledge", "Kite", "King"], a: 1, exp: "In 'knowledge', the initial 'k' is silent." },
+      { id: 16, sec: "English", q: "Choose the type of sentence: \"Close the door.\"", opts: ["Declarative", "Interrogative", "Imperative", "Exclamatory"], a: 2, exp: "A command or request is an imperative sentence." },
+
+      // ===================== GENERAL SCIENCE (18) =====================
+      { id: 17, sec: "Science", q: "Which of the following is a fungus?", opts: ["Mango", "Mushroom", "Wheat", "Fern"], a: 1, exp: "Mushroom belongs to the kingdom Fungi." },
+      { id: 18, sec: "Science", q: "The process by which liquid changes into vapour at any temperature is:", opts: ["Condensation", "Evaporation", "Freezing", "Filtration"], a: 1, exp: "Evaporation occurs at the surface of a liquid at any temperature." },
+      { id: 19, sec: "Science", q: "How many chambers does the human heart have?", opts: ["Two", "Three", "Four", "Five"], a: 2, exp: "Two upper atria and two lower ventricles = 4 chambers." },
+      { id: 20, sec: "Science", q: "Which gas is absorbed by plants during photosynthesis?", opts: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], a: 2, exp: "Plants take in carbon dioxide (CO₂) to make food." },
+      { id: 21, sec: "Science", q: "Germination is the process of:", opts: ["Growth of a seed into a plant", "Movement of water", "Making of food", "Falling of leaves"], a: 0, exp: "Germination is when a seed sprouts and grows into a seedling." },
+      { id: 22, sec: "Science", q: "The primary source of light and heat for the Earth is the:", opts: ["Moon", "Stars", "Sun", "Fire"], a: 2, exp: "The Sun provides nearly all light and thermal energy on Earth." },
+      { id: 23, sec: "Science", q: "Which of the following is a non-flowering plant?", opts: ["Rose", "Mango", "Pine", "Sunflower"], a: 2, exp: "Pine is a gymnosperm (conifer) that produces cones, not flowers." },
+      { id: 24, sec: "Science", q: "Which of the following is an invertebrate?", opts: ["Earthworm", "Fish", "Lizard", "Sparrow"], a: 0, exp: "Earthworms do not have a backbone (vertebral column)." },
+      { id: 25, sec: "Science", q: "Chlorophyll is essential for:", opts: ["Respiration", "Photosynthesis", "Digestion", "Circulation"], a: 1, exp: "Chlorophyll captures sunlight for photosynthesis." },
+      { id: 26, sec: "Science", q: "At standard atmospheric pressure, the boiling point of water is:", opts: ["90°C", "95°C", "100°C", "110°C"], a: 2, exp: "Pure water boils at 100°C at 1 atm pressure." },
+      { id: 27, sec: "Science", q: "Which component of blood is responsible for blood clotting?", opts: ["Red Blood Cells", "White Blood Cells", "Platelets", "Plasma"], a: 2, exp: "Platelets form clots to stop bleeding from wounds." },
+      { id: 28, sec: "Science", q: "Sound travels fastest through:", opts: ["Vacuum", "Gases", "Liquids", "Solids"], a: 3, exp: "Particles are packed closest together in solids, transmitting sound fastest." },
+      { id: 29, sec: "Science", q: "The ozone layer is located in which layer of the atmosphere?", opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], a: 1, exp: "The ozone layer lies in the stratosphere and absorbs UV rays." },
+      { id: 30, sec: "Science", q: "Which of the following is a renewable source of energy?", opts: ["Coal", "Natural gas", "Solar and wind", "Petrol"], a: 2, exp: "Solar and wind energy replenish naturally." },
+      { id: 31, sec: "Science", q: "The smallest structural and functional unit of life is the:", opts: ["Tissue", "Organ", "Cell", "System"], a: 2, exp: "The cell is the basic building block of all living organisms." },
+      { id: 32, sec: "Science", q: "An adult human being has how many bones in total?", opts: ["106", "206", "306", "256"], a: 1, exp: "An adult human skeleton contains 206 bones." },
+      { id: 33, sec: "Science", q: "Which organs filter waste products from blood to produce urine?", opts: ["Lungs", "Liver", "Kidneys", "Heart"], a: 2, exp: "Kidneys filter urea and excess water to form urine." },
+      { id: 34, sec: "Science", q: "Deficiency of Vitamin C causes:", opts: ["Night blindness", "Scurvy", "Rickets", "Beriberi"], a: 1, exp: "Lack of Vitamin C (ascorbic acid) leads to scurvy." },
+
+      // ===================== MATHEMATICS (16) =====================
+      { id: 35, sec: "Mathematics", q: "The LCM of 12, 18 and 24 is:", opts: ["48", "72", "96", "144"], a: 1, exp: "72 is the smallest common multiple of 12, 18, and 24." },
+      { id: 36, sec: "Mathematics", q: "The value of 3/4 + 5/6 − 1/3 is:", opts: ["7/6", "5/4", "4/3", "3/2"], a: 1, exp: "LCM is 12: (9 + 10 − 4)/12 = 15/12 = 5/4." },
+      { id: 37, sec: "Mathematics", q: "If 35% of a number is 140, then the number is:", opts: ["350", "400", "420", "450"], a: 1, exp: "x = (140 × 100) / 35 = 400." },
+      { id: 38, sec: "Mathematics", q: "If x + 7 = 5x − 9, then the value of x is:", opts: ["3", "4", "5", "6"], a: 1, exp: "4x = 16, so x = 4." },
+      { id: 39, sec: "Mathematics", q: "An acute angle is always:", opts: ["Less than 90°", "Equal to 90°", "Greater than 90°", "Equal to 180°"], a: 0, exp: "Acute angles measure between 0° and 90°." },
+      { id: 40, sec: "Mathematics", q: "The perimeter of a square with side 9 cm is:", opts: ["18 cm", "27 cm", "36 cm", "45 cm"], a: 2, exp: "Perimeter = 4 × side = 4 × 9 = 36 cm." },
+      { id: 41, sec: "Mathematics", q: "The value of (2³ × 2⁴) ÷ 2² is:", opts: ["2³", "2⁴", "2⁵", "2⁷"], a: 2, exp: "2^(3+4−2) = 2⁵." },
+      { id: 42, sec: "Mathematics", q: "Simple interest on Rs. 5,000 at 6% per annum for 2 years is:", opts: ["Rs. 300", "Rs. 500", "Rs. 600", "Rs. 1,200"], a: 2, exp: "SI = (5000 × 6 × 2) / 100 = Rs. 600." },
+      { id: 43, sec: "Mathematics", q: "How many vertices does a cube have?", opts: ["6", "8", "10", "12"], a: 1, exp: "A cube has 8 vertices, 6 faces, and 12 edges." },
+      { id: 44, sec: "Mathematics", q: "If 12 pens cost Rs. 360, what is the cost of 7 pens?", opts: ["Rs. 180", "Rs. 200", "Rs. 210", "Rs. 240"], a: 2, exp: "1 pen = 360/12 = Rs. 30; 7 pens = 7 × 30 = Rs. 210." },
+      { id: 45, sec: "Mathematics", q: "The HCF of 16 and 24 is:", opts: ["4", "6", "8", "12"], a: 2, exp: "The highest common factor of 16 and 24 is 8." },
+      { id: 46, sec: "Mathematics", q: "5/8 of 40 is equal to:", opts: ["20", "25", "30", "35"], a: 1, exp: "(5 × 40) / 8 = 25." },
+      { id: 47, sec: "Mathematics", q: "3.25 as a mixed fraction is:", opts: ["3 1/4", "3 1/2", "3 2/5", "3 3/4"], a: 0, exp: "0.25 = 25/100 = 1/4, so 3.25 = 3 1/4." },
+      { id: 48, sec: "Mathematics", q: "The sum of interior angles of a triangle is:", opts: ["90°", "180°", "270°", "360°"], a: 1, exp: "Interior angles of any triangle always sum to 180°." },
+      { id: 49, sec: "Mathematics", q: "24 ÷ (3 + 5) × 2 = ?", opts: ["3", "6", "12", "24"], a: 1, exp: "24 ÷ 8 × 2 = 3 × 2 = 6." },
+      { id: 50, sec: "Mathematics", q: "In Roman numerals, XL represents:", opts: ["30", "40", "50", "60"], a: 1, exp: "L (50) − X (10) = 40." },
+
+      // ===================== PAK STUDIES (12) =====================
+      { id: 51, sec: "Pak Studies", q: "The All-India Muslim League was founded in the year:", opts: ["1905", "1906", "1909", "1916"], a: 1, exp: "Founded on 30 December 1906 in Dhaka." },
+      { id: 52, sec: "Pak Studies", q: "The height of K2, the second highest mountain in the world, is:", opts: ["7,708 m", "8,047 m", "8,611 m", "8,848 m"], a: 2, exp: "K2 (Mount Godwin-Austen) is 8,611 m tall." },
+      { id: 53, sec: "Pak Studies", q: "The capital of Pakistan at independence in 1947 was:", opts: ["Lahore", "Rawalpindi", "Karachi", "Peshawar"], a: 2, exp: "Karachi was Pakistan's first capital (1947–1959)." },
+      { id: 54, sec: "Pak Studies", q: "Khyber Pass is located in which province of Pakistan?", opts: ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan"], a: 2, exp: "The Khyber Pass connects Peshawar (KP) with Afghanistan." },
+      { id: 55, sec: "Pak Studies", q: "The old name of Khyber Pakhtunkhwa was:", opts: ["NWFP", "FATA", "Hazara", "Malakand"], a: 0, exp: "North-West Frontier Province (NWFP), renamed in 2010." },
+      { id: 56, sec: "Pak Studies", q: "The national flower of Pakistan is:", opts: ["Rose", "Jasmine", "Tulip", "Sunflower"], a: 1, exp: "White Jasmine (Chambeli) is the national flower of Pakistan." },
+      { id: 57, sec: "Pak Studies", q: "The Resolution of Pakistan was passed in which year?", opts: ["1940", "1946", "1947", "1930"], a: 0, exp: "Passed on 23 March 1940 at Minto Park, Lahore." },
+      { id: 58, sec: "Pak Studies", q: "The first Governor General of Pakistan was:", opts: ["Khawaja Nazimuddin", "Muhammad Ali Jinnah", "Liaquat Ali Khan", "Khawaja Ghulam Muhammad"], a: 1, exp: "Quaid-e-Azam Muhammad Ali Jinnah became the first Governor General." },
+      { id: 59, sec: "Pak Studies", q: "The River Indus originates from:", opts: ["Hindu Kush", "Lake Manasarovar, Tibet", "Himalayas, Kashmir", "Kirthar Range"], a: 1, exp: "The Indus rises near Lake Manasarovar in Tibet." },
+      { id: 60, sec: "Pak Studies", q: "The national bird of Pakistan is:", opts: ["Pigeon", "Markhor", "Chukar", "Falcon"], a: 2, exp: "Chukar partridge is the national bird of Pakistan." },
+      { id: 61, sec: "Pak Studies", q: "The first Prime Minister of Pakistan was:", opts: ["Liaquat Ali Khan", "Muhammad Ali Bogra", "Ch. Muhammad Ali", "Khawaja Nazimuddin"], a: 0, exp: "Liaquat Ali Khan served as the first PM of Pakistan." },
+      { id: 62, sec: "Pak Studies", q: "The largest division of Khyber Pakhtunkhwa by area is:", opts: ["Peshawar", "Kohat", "Bannu", "Malakand"], a: 3, exp: "Malakand Division is the largest division of KP by area." },
+
+      // ===================== ISLAMIAT (10) =====================
+      { id: 63, sec: "Islamiat", q: "The first migration to Abyssinia (Habsha) took place in which year of Prophethood?", opts: ["5th year", "7th year", "10th year", "13th year"], a: 0, exp: "The first Hijrah to Habsha occurred in the 5th year of Prophethood." },
+      { id: 64, sec: "Islamiat", q: "Surah Al-Fatiha contains how many verses (Ayahs)?", opts: ["5", "6", "7", "9"], a: 2, exp: "Surah Al-Fatiha consists of 7 Ayahs." },
+      { id: 65, sec: "Islamiat", q: "The first revealed Surah of the Holy Quran is:", opts: ["Surah Al-Fatiha", "Surah Al-Ikhlas", "Surah Al-Alaq", "Surah Yasin"], a: 2, exp: "The first five verses revealed are from Surah Al-Alaq." },
+      { id: 66, sec: "Islamiat", q: "Namaz-e-Janaza is offered:", opts: ["With Ruku and Sajdah", "Without Wudu", "Without Ruku and Sajdah", "Only at night"], a: 2, exp: "Funeral prayer consists of four Takbeers standing, without Ruku or Sajdah." },
+      { id: 67, sec: "Islamiat", q: "The revelation of the Holy Quran continued over a period of:", opts: ["10 years", "13 years", "23 years", "25 years"], a: 2, exp: "The Quran was revealed over roughly 23 years." },
+      { id: 68, sec: "Islamiat", q: "The literal meaning of Zakat is:", opts: ["Fasting", "Purification / Growth", "Prayer", "Charity of food"], a: 1, exp: "Zakat literally means to purify and grow." },
+      { id: 69, sec: "Islamiat", q: "The Battle of Badr was fought in:", opts: ["1 Hijri", "2 Hijri", "3 Hijri", "5 Hijri"], a: 1, exp: "Battle of Badr took place on 17 Ramadan, 2 AH." },
+      { id: 70, sec: "Islamiat", q: "The first Muazzin of Islam was:", opts: ["Hazrat Bilal (RA)", "Hazrat Ali (RA)", "Hazrat Umar (RA)", "Hazrat Zaid (RA)"], a: 0, exp: "Hazrat Bilal (RA) was appointed the first Muazzin." },
+      { id: 71, sec: "Islamiat", q: "The famous title \"Saifullah\" (Sword of Allah) was given to:", opts: ["Hazrat Umar (RA)", "Hazrat Khalid bin Walid (RA)", "Hazrat Ali (RA)", "Hazrat Usman (RA)"], a: 1, exp: "Hazrat Khalid bin Walid (RA) received the title Saifullah." },
+      { id: 72, sec: "Islamiat", q: "Which Surah does NOT begin with \"Bismillah-ir-Rahman-ir-Rahim\"?", opts: ["Al-Fatiha", "Al-Baqarah", "At-Tawbah", "Yasin"], a: 2, exp: "Surah At-Tawbah (Surah 9) starts without Bismillah." },
+
+      // ===================== HISTORY (10) =====================
+      { id: 73, sec: "History", q: "The founder of the Mughal Empire in the subcontinent was:", opts: ["Humayun", "Akbar", "Babur", "Shah Jahan"], a: 2, exp: "Zahir-ud-din Babur founded the Mughal Empire in 1526." },
+      { id: 74, sec: "History", q: "The ancient city of Peshawar was greatly developed by:", opts: ["Kanishka", "Ashoka", "Chandragupta", "Babur"], a: 0, exp: "Kushan Emperor Kanishka made Purushapura (Peshawar) his capital." },
+      { id: 75, sec: "History", q: "Muhammad bin Qasim entered Sindh in:", opts: ["712 AD", "690 AD", "725 AD", "750 AD"], a: 0, exp: "Muhammad bin Qasim arrived in Sindh in 712 AD." },
+      { id: 76, sec: "History", q: "Bala Hisar Fort is located in:", opts: ["Lahore", "Peshawar", "Karachi", "Multan"], a: 1, exp: "Bala Hisar is a historic fort in Peshawar." },
+      { id: 77, sec: "History", q: "The national anthem of Pakistan was written by:", opts: ["Allama Iqbal", "Abu Al-Asar Hafeez Jalandhri", "Faiz Ahmed Faiz", "Ahmed Chagla"], a: 1, exp: "Hafeez Jalandhri wrote the lyrics; Ahmed G. Chagla composed the music." },
+      { id: 78, sec: "History", q: "The last Viceroy of British India was:", opts: ["Lord Wavell", "Lord Mountbatten", "Lord Linlithgow", "Lord Curzon"], a: 1, exp: "Lord Mountbatten served as the last Viceroy in 1947." },
+      { id: 79, sec: "History", q: "The Badshahi Mosque in Lahore was built by:", opts: ["Shah Jahan", "Babur", "Humayun", "Aurangzeb"], a: 3, exp: "Built by Mughal Emperor Aurangzeb in 1673." },
+      { id: 80, sec: "History", q: "The silver coin \"Rupiya\" was introduced by:", opts: ["Akbar", "Sher Shah Suri", "Babur", "Shah Jahan"], a: 1, exp: "Sher Shah Suri introduced the standardized silver Rupiya." },
+      { id: 81, sec: "History", q: "Mohenjo-daro is located in which province of Pakistan?", opts: ["Punjab", "Khyber Pakhtunkhwa", "Balochistan", "Sindh"], a: 3, exp: "Mohenjo-daro is an Indus Valley site in Larkana, Sindh." },
+      { id: 82, sec: "History", q: "Quaid-e-Azam Muhammad Ali Jinnah joined the All India Muslim League in:", opts: ["1906", "1913", "1920", "1940"], a: 1, exp: "He joined the Muslim League in 1913." },
+
+      // ===================== PEDAGOGY (18) =====================
+      { id: 83, sec: "Pedagogy", q: "The main purpose of assessment is to:", opts: ["Give marks only", "Improve learning and identify progress", "Punish students", "Complete syllabus"], a: 1, exp: "Assessment guides teaching and tracks student learning progress." },
+      { id: 84, sec: "Pedagogy", q: "A student-centered method gives importance to:", opts: ["Teacher lecture only", "Active participation of students", "Rote memorization", "Fixed textbook reading"], a: 1, exp: "Learners actively construct knowledge through participation." },
+      { id: 85, sec: "Pedagogy", q: "The word 'Pedagogy' is derived from Greek and means:", opts: ["To write books", "To lead the child", "To memorize facts", "To test memory"], a: 1, exp: "Greek 'paidagogos' literally means 'to lead the child'." },
+      { id: 86, sec: "Pedagogy", q: "A good lesson plan should include:", opts: ["Only topic", "Objectives, activities & evaluation", "Homework only", "Teacher's notes only"], a: 1, exp: "Effective lesson plans cover SLOs/objectives, activities, and assessment." },
+      { id: 87, sec: "Pedagogy", q: "In Bloom's Taxonomy, the lowest level of the cognitive domain is:", opts: ["Application", "Analysis", "Knowledge / Remembering", "Evaluation"], a: 2, exp: "Remembering (Knowledge) is the foundational cognitive level." },
+      { id: 88, sec: "Pedagogy", q: "In a modern learner-centered classroom, the teacher's primary role is:", opts: ["Dictator", "Facilitator", "Sole source of knowledge", "Passive observer"], a: 1, exp: "Teachers facilitate and guide students' discovery." },
+      { id: 89, sec: "Pedagogy", q: "The best way to motivate students and encourage good behaviour is:", opts: ["Punishment", "Positive reinforcement", "Ignoring effort", "Strict comparison"], a: 1, exp: "Positive reinforcement strengthens desired behaviors." },
+      { id: 90, sec: "Pedagogy", q: "AV Aids in teaching stand for:", opts: ["Audio-Visual Aids", "Automatic Video Aids", "Advanced Visual System", "Assistive Virtual Aids"], a: 0, exp: "AV stands for Audio-Visual learning aids." },
+      { id: 91, sec: "Pedagogy", q: "Formative assessment is carried out:", opts: ["Only at end of term", "During learning, to guide improvement", "Only for final grading", "After promotion"], a: 1, exp: "Formative assessment happens continuously during instruction." },
+      { id: 92, sec: "Pedagogy", q: "Micro-teaching is mainly used for:", opts: ["Student examination", "Teacher training and skill development", "Curriculum writing", "School inspection"], a: 1, exp: "Micro-teaching trains teachers in specific skills using short sessions." },
+      { id: 93, sec: "Pedagogy", q: "The philosophy of \"learning by doing\" is associated with:", opts: ["John Dewey", "Plato", "Aristotle", "Jean Piaget"], a: 0, exp: "John Dewey championed experiential learning by doing." },
+      { id: 94, sec: "Pedagogy", q: "The psychomotor domain is concerned with:", opts: ["Knowledge and facts", "Attitudes and values", "Physical skills and movement", "Moral reasoning"], a: 2, exp: "Psychomotor deals with motor coordination and physical skills." },
+      { id: 95, sec: "Pedagogy", q: "Essay type tests are most suitable for assessing:", opts: ["Rote memorization only", "Broad understanding and expression", "Speed of ticking", "Spelling only"], a: 1, exp: "Essays measure critical thinking, organization, and expression." },
+      { id: 96, sec: "Pedagogy", q: "A good teacher's questions should be:", opts: ["Long and confusing", "Clear and concise", "Difficult and vague", "Irrelevant"], a: 1, exp: "Clear, concise questions elicit accurate thinking." },
+      { id: 97, sec: "Pedagogy", q: "Cooperative learning mainly promotes:", opts: ["Competition only", "Teamwork", "Individual effort only", "Memorisation"], a: 1, exp: "Students collaborate in groups to achieve shared goals." },
+      { id: 98, sec: "Pedagogy", q: "An activity-centered curriculum focuses on:", opts: ["Only textbooks", "Learning through activities", "Lectures only", "Examinations only"], a: 1, exp: "Students learn concepts through hands-on activities." },
+      { id: 99, sec: "Pedagogy", q: "To make learning effective, a teacher should consider:", opts: ["Only syllabus", "Individual differences", "Only time", "Only class size"], a: 1, exp: "Every learner has different pace, ability, and learning style." },
+      { id: 100, sec: "Pedagogy", q: "To check students' prior knowledge before a new lesson, the best technique is:", opts: ["Brainstorming", "Dictation", "Copying", "Silent reading"], a: 0, exp: "Brainstorming quickly activates and reveals prior knowledge." }
+    ];
+
+    const SECTIONS = ["All", "English", "Science", "Mathematics", "Pak Studies", "Islamiat", "History", "Pedagogy"];
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 18; // ~113.1
+
+    // State
+    let selectedMode = "perq10";
+    let selectedTimer = 10;
+    let examTimeLeftSec = 7200;
+    let autoClosedByExamTimer = false;
+    let selectedSection = "All";
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let activeQuiz = [];
+    let currentIndex = 0;
+    let answers = []; // { q, selected: number|null, status: 'correct'|'wrong'|'timeout', timeSpent: number }
+    let timeLeft = 10;
+    let timerInterval = null;
+    let totalElapsedInterval = null;
+    let totalElapsedSec = 0;
+    let autoNextTimeout = null;
+    let isPaused = false;
+    let questionLocked = false;
+    let reviewMode = "missed";
+    let questionStartMs = 0;
+
+    // Elements
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+    const sectionFilterGroup = document.getElementById("sectionFilterGroup");
+    const startCountBadge = document.getElementById("startCountBadge");
+    const startBtn = document.getElementById("startBtn");
+    const shuffleToggle = document.getElementById("shuffleToggle");
+    const autoNextToggle = document.getElementById("autoNextToggle");
+    const showExpToggle = document.getElementById("showExpToggle");
+
+    const sectionBadge = document.getElementById("sectionBadge");
+    const progressText = document.getElementById("progressText");
+    const liveCorrect = document.getElementById("liveCorrect");
+    const liveWrong = document.getElementById("liveWrong");
+    const liveTimeout = document.getElementById("liveTimeout");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const pauseBanner = document.getElementById("pauseBanner");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const timerContainer = document.getElementById("timerContainer");
+    const timerRingWrap = document.getElementById("timerRingWrap");
+    const timerRing = document.getElementById("timerRing");
+    const timerNumber = document.getElementById("timerNumber");
+    const timerStatusLabel = document.getElementById("timerStatusLabel");
+    const totalElapsedLabel = document.getElementById("totalElapsedLabel");
+    const timerBar = document.getElementById("timerBar");
+    const overallProgressBar = document.getElementById("overallProgressBar");
+    const overallProgressPct = document.getElementById("overallProgressPct");
+    const questionCard = document.getElementById("questionCard");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDesc = document.getElementById("feedbackDesc");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishEarlyBtn = document.getElementById("finishEarlyBtn");
+
+    function playTone(freq, duration = 0.08, type = "sine", vol = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) {
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function clearTimers() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (autoNextTimeout) { clearTimeout(autoNextTimeout); autoNextTimeout = null; }
+    }
+
+    function clearAllIntervals() {
+      clearTimers();
+      if (totalElapsedInterval) { clearInterval(totalElapsedInterval); totalElapsedInterval = null; }
+    }
+
+    function buildSectionButtons() {
+      sectionFilterGroup.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const count = sec === "All" ? QUESTIONS.length : QUESTIONS.filter(q => q.sec === sec).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = sec === selectedSection
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c2340] text-white border border-[#0c2340] transition"
+          : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition";
+        btn.textContent = `${sec} (${count})`;
+        btn.addEventListener("click", () => {
+          selectedSection = sec;
+          buildSectionButtons();
+          startCountBadge.textContent = `${count} MCQs`;
+        });
+        sectionFilterGroup.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll(".timer-choice").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedMode = btn.dataset.mode;
+        selectedTimer = Number(btn.dataset.timer);
+        document.querySelectorAll(".timer-choice").forEach(b => {
+          b.className = "timer-choice rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-[#0c2340] p-4 text-left transition shadow-sm";
+        });
+        if (selectedMode === "exam2h") {
+          btn.className = "timer-choice rounded-2xl border-2 border-[#0c2340] bg-sky-50 text-[#0c2340] p-4 text-left transition shadow-sm";
+        } else {
+          btn.className = "timer-choice rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 p-4 text-left transition shadow-sm";
+        }
+      });
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+      soundLabel.textContent = soundEnabled ? "Sound On" : "Muted";
+    });
+
+    function showScreen(screen) {
+      startScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      screen.classList.remove("hidden");
+      homeBtn.classList.toggle("hidden", screen === startScreen);
+    }
+
+    function startQuizWithQuestions(list) {
+      clearAllIntervals();
+      activeQuiz = shuffleToggle.checked ? shuffleArray(list) : [...list];
+      currentIndex = 0;
+      answers = [];
+      totalElapsedSec = 0;
+      examTimeLeftSec = 7200;
+      autoClosedByExamTimer = false;
+      isPaused = false;
+
+      pauseBanner.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+      pauseBtn.textContent = "Pause";
+
+      liveCorrect.textContent = "0";
+      liveWrong.textContent = "0";
+      liveTimeout.textContent = "0";
+      totalElapsedLabel.textContent = selectedMode === "exam2h"
+        ? `Exam Left: ${formatTime(examTimeLeftSec)}`
+        : "Elapsed: 00:00";
+
+      totalElapsedInterval = setInterval(() => {
+        if (!isPaused) {
+          totalElapsedSec++;
+          if (selectedMode === "exam2h") {
+            examTimeLeftSec = Math.max(0, examTimeLeftSec - 1);
+            totalElapsedLabel.textContent = `Exam Left: ${formatTime(examTimeLeftSec)}`;
+            updateTimerVisual();
+            if (examTimeLeftSec === 0) {
+              autoClosedByExamTimer = true;
+              playTone(220, 0.35, "square", 0.08);
+              showResults();
+            }
+          } else {
+            totalElapsedLabel.textContent = `Elapsed: ${formatTime(totalElapsedSec)}`;
+          }
+        }
+      }, 1000);
+
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    startBtn.addEventListener("click", () => {
+      const list = selectedSection === "All"
+        ? QUESTIONS
+        : QUESTIONS.filter(q => q.sec === selectedSection);
+      startQuizWithQuestions(list);
+    });
+
+    function goHome() {
+      clearAllIntervals();
+      showScreen(startScreen);
+    }
+
+    homeBtn.addEventListener("click", goHome);
+    document.getElementById("backToMenuBtn").addEventListener("click", goHome);
+
+    function updateTimerVisual() {
+      if (selectedMode === "exam2h") {
+        timerContainer.classList.remove("hidden");
+        const ratio = Math.max(0, examTimeLeftSec / 7200);
+        const minsLeft = Math.ceil(examTimeLeftSec / 60);
+        timerNumber.textContent = minsLeft + "m";
+        timerStatusLabel.textContent = `2-Hour Exam Countdown (auto-closes at 00:00:00)`;
+        timerBar.style.width = `${ratio * 100}%`;
+        timerRing.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - ratio)}`;
+
+        let color = "#0c2340";
+        let barClass = "timer-bar-transition h-full bg-[#0c2340] rounded-full";
+        timerRingWrap.classList.remove("urgent-pulse");
+        if (examTimeLeftSec <= 600) {
+          color = "#e11d48";
+          barClass = "timer-bar-transition h-full bg-rose-600 rounded-full";
+        } else if (examTimeLeftSec <= 1800) {
+          color = "#d97706";
+          barClass = "timer-bar-transition h-full bg-amber-500 rounded-full";
+        }
+        timerRing.setAttribute("stroke", color);
+        timerBar.className = barClass;
+        return;
+      }
+
+      if (selectedTimer <= 0) {
+        timerContainer.classList.add("hidden");
+        return;
+      }
+      timerContainer.classList.remove("hidden");
+      const ratio = Math.max(0, timeLeft / selectedTimer);
+      timerNumber.textContent = Math.max(0, Math.ceil(timeLeft));
+      timerBar.style.width = `${ratio * 100}%`;
+      timerRing.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - ratio)}`;
+
+      let color = "#059669"; // emerald
+      let barClass = "timer-bar-transition h-full bg-emerald-600 rounded-full";
+      timerRingWrap.classList.remove("urgent-pulse");
+
+      if (timeLeft <= 3 || ratio <= 0.25) {
+        color = "#e11d48"; // rose
+        barClass = "timer-bar-transition h-full bg-rose-600 rounded-full";
+        if (!questionLocked && timeLeft > 0 && timeLeft <= 3) {
+          timerRingWrap.classList.add("urgent-pulse");
+        }
+      } else if (timeLeft <= 5 || ratio <= 0.5) {
+        color = "#d97706"; // amber
+        barClass = "timer-bar-transition h-full bg-amber-500 rounded-full";
+      }
+
+      timerRing.setAttribute("stroke", color);
+      timerBar.className = barClass;
+    }
+
+    function startQuestionTimer() {
+      clearTimers();
+      if (selectedMode === "exam2h") {
+        updateTimerVisual();
+        return;
+      }
+      if (selectedTimer <= 0) {
+        timerContainer.classList.add("hidden");
+        return;
+      }
+      timerContainer.classList.remove("hidden");
+      timerStatusLabel.textContent = "Time left to answer";
+      timeLeft = selectedTimer;
+      updateTimerVisual();
+
+      let lastWhole = Math.ceil(timeLeft);
+      timerInterval = setInterval(() => {
+        if (isPaused || questionLocked) return;
+        timeLeft -= 0.1;
+        const currentWhole = Math.ceil(timeLeft);
+        if (currentWhole !== lastWhole && currentWhole > 0 && currentWhole <= 3) {
+          playTone(620, 0.06, "sine", 0.05);
+        }
+        lastWhole = currentWhole;
+
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateTimerVisual();
+          handleTimeout();
+        } else {
+          updateTimerVisual();
+        }
+      }, 100);
+    }
+
+    function renderQuestion() {
+      clearTimers();
+      questionLocked = false;
+      const q = activeQuiz[currentIndex];
+      const total = activeQuiz.length;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+      sectionBadge.textContent = q.sec;
+      progressText.textContent = `Question ${currentIndex + 1} / ${total}`;
+      overallProgressBar.style.width = `${pct}%`;
+      overallProgressPct.textContent = `${pct}%`;
+      questionText.textContent = `${currentIndex + 1}. ${q.q}`;
+
+      feedbackBox.classList.add("hidden");
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === total - 1 ? "View Results →" : "Next Question →";
+
+      const letters = ["A", "B", "C", "D"];
+      optionsContainer.innerHTML = "";
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn w-full text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-[#0c2340] hover:bg-slate-50 flex items-center gap-3 font-medium text-slate-800";
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-slate-100 text-[#0c2340] font-bold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span class="text-sm sm:text-base leading-snug">${opt}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      questionStartMs = Date.now();
+      startQuestionTimer();
+    }
+
+    function updateLiveCounts() {
+      let c = 0, w = 0, t = 0;
+      answers.forEach(a => {
+        if (a.status === "correct") c++;
+        else if (a.status === "wrong") w++;
+        else t++;
+      });
+      liveCorrect.textContent = String(c);
+      liveWrong.textContent = String(w);
+      liveTimeout.textContent = String(t);
+    }
+
+    function lockAndHighlight(q, selectedIdx, status) {
+      questionLocked = true;
+      clearTimers();
+      timerRingWrap.classList.remove("urgent-pulse");
+
+      const buttons = optionsContainer.querySelectorAll("button");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const letterSpan = btn.querySelector("span:first-child");
+        if (idx === q.a) {
+          btn.className = "opt-btn w-full text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-center gap-3 font-semibold text-emerald-900";
+          letterSpan.className = "w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0";
+        } else if (selectedIdx !== null && idx === selectedIdx && idx !== q.a) {
+          btn.className = "opt-btn w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3 font-medium text-rose-900";
+          letterSpan.className = "w-8 h-8 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0";
+        } else {
+          btn.className = "opt-btn w-full text-left p-3.5 rounded-xl border-2 border-slate-100 bg-slate-50 opacity-60 flex items-center gap-3 font-medium text-slate-500";
+        }
+      });
+
+      const letters = ["A", "B", "C", "D"];
+      if (showExpToggle.checked || status === "timeout") {
+        feedbackBox.classList.remove("hidden");
+        if (status === "correct") {
+          feedbackBox.className = "mt-5 rounded-xl p-4 border border-emerald-200 bg-emerald-50 text-sm";
+          feedbackTitle.className = "font-bold text-emerald-800 mb-0.5";
+          feedbackTitle.textContent = "✓ Correct!";
+        } else if (status === "wrong") {
+          feedbackBox.className = "mt-5 rounded-xl p-4 border border-rose-200 bg-rose-50 text-sm";
+          feedbackTitle.className = "font-bold text-rose-800 mb-0.5";
+          feedbackTitle.textContent = `✗ Incorrect — Correct answer: (${letters[q.a]}) ${q.opts[q.a]}`;
+        } else {
+          feedbackBox.className = "mt-5 rounded-xl p-4 border border-amber-200 bg-amber-50 text-sm";
+          feedbackTitle.className = "font-bold text-amber-800 mb-0.5";
+          feedbackTitle.textContent = `⏱ Time Up! — Correct answer: (${letters[q.a]}) ${q.opts[q.a]}`;
+        }
+        feedbackDesc.textContent = showExpToggle.checked ? q.exp : "";
+      }
+
+      nextBtn.disabled = false;
+      updateLiveCounts();
+
+      if (autoNextToggle.checked) {
+        const delay = showExpToggle.checked ? 1400 : 850;
+        timerStatusLabel.textContent = "Moving to next question...";
+        autoNextTimeout = setTimeout(() => {
+          goNext();
+        }, delay);
+      }
+    }
+
+    function selectOption(idx) {
+      if (questionLocked || isPaused) return;
+      const q = activeQuiz[currentIndex];
+      const status = idx === q.a ? "correct" : "wrong";
+      const timeSpent = Math.round((Date.now() - questionStartMs) / 100) / 10;
+      answers.push({ q, selected: idx, status, timeSpent });
+      if (status === "correct") playTone(880, 0.1, "sine", 0.07);
+      else playTone(260, 0.16, "sawtooth", 0.06);
+      lockAndHighlight(q, idx, status);
+    }
+
+    function handleTimeout() {
+      if (questionLocked || isPaused) return;
+      const q = activeQuiz[currentIndex];
+      answers.push({ q, selected: null, status: "timeout", timeSpent: selectedTimer });
+      playTone(220, 0.25, "square", 0.05);
+      lockAndHighlight(q, null, "timeout");
+    }
+
+    function goNext() {
+      clearTimers();
+      if (currentIndex < activeQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    nextBtn.addEventListener("click", goNext);
+    finishEarlyBtn.addEventListener("click", showResults);
+
+    pauseBtn.addEventListener("click", () => {
+      if (isPaused) return;
+      isPaused = true;
+      pauseBanner.classList.remove("hidden");
+      questionCard.classList.add("hidden");
+      pauseBtn.textContent = "Paused";
+    });
+
+    resumeBtn.addEventListener("click", () => {
+      isPaused = false;
+      pauseBanner.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+      pauseBtn.textContent = "Pause";
+    });
+
+    function showResults() {
+      clearAllIntervals();
+      showScreen(resultScreen);
+
+      const total = activeQuiz.length;
+      const correct = answers.filter(a => a.status === "correct").length;
+      const wrong = answers.filter(a => a.status === "wrong").length;
+      const timeout = answers.filter(a => a.status === "timeout").length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("resScore").textContent = `${correct} / ${total}`;
+      document.getElementById("resPct").textContent = `${pct}%`;
+      document.getElementById("resCorrect").textContent = String(correct);
+      document.getElementById("resWrong").textContent = String(wrong);
+      document.getElementById("resTimeout").textContent = String(timeout);
+      const modeLabel = selectedMode === "exam2h"
+        ? (autoClosedByExamTimer ? "2-Hour Exam (Auto-Closed at Time Up)" : "2-Hour Full Exam Mode")
+        : `${selectedTimer} sec / MCQ`;
+      document.getElementById("resTimeSummary").textContent = `Total Time: ${formatTime(totalElapsedSec)} • Mode: ${modeLabel}`;
+
+      const emoji = document.getElementById("resultGradeEmoji");
+      const sub = document.getElementById("resultSubtitle");
+      if (pct >= 80) {
+        emoji.textContent = "🏆";
+        sub.textContent = "Excellent score! Strong ETEA test readiness.";
+      } else if (pct >= 60) {
+        emoji.textContent = "🎯";
+        sub.textContent = "Good job! Review the missed MCQs to push above 80%.";
+      } else {
+        emoji.textContent = "📘";
+        sub.textContent = "Keep practicing! Try Study Mode or 72-sec mode to master weak sections.";
+      }
+
+      // Section Breakdown
+      const breakdownEl = document.getElementById("sectionBreakdown");
+      breakdownEl.innerHTML = "";
+      const secStats = {};
+      activeQuiz.forEach(q => {
+        if (!secStats[q.sec]) secStats[q.sec] = { total: 0, correct: 0 };
+        secStats[q.sec].total++;
+      });
+      answers.forEach(a => {
+        if (a.status === "correct") secStats[a.q.sec].correct++;
+      });
+
+      Object.keys(secStats).forEach(sec => {
+        const s = secStats[sec];
+        const sPct = Math.round((s.correct / s.total) * 100);
+        const barColor = sPct >= 75 ? "bg-emerald-600" : sPct >= 50 ? "bg-amber-500" : "bg-rose-500";
+        const row = document.createElement("div");
+        row.innerHTML = `
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span class="text-slate-700">${sec}</span>
+            <span class="text-slate-600">${s.correct} / ${s.total} (${sPct}%)</span>
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full" style="width: ${sPct}%"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      const missedQuestions = answers.filter(a => a.status !== "correct").map(a => a.q);
+      const retryWrongBtn = document.getElementById("retryWrongBtn");
+      retryWrongBtn.classList.toggle("hidden", missedQuestions.length === 0);
+      retryWrongBtn.onclick = () => startQuizWithQuestions(missedQuestions);
+
+      document.getElementById("retakeBtn").onclick = () => startQuizWithQuestions(activeQuiz);
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const reviewList = document.getElementById("reviewList");
+      const letters = ["A", "B", "C", "D"];
+      const items = reviewMode === "missed"
+        ? answers.filter(a => a.status !== "correct")
+        : answers;
+
+      reviewList.innerHTML = "";
+      if (items.length === 0) {
+        reviewList.innerHTML = `<div class="text-sm text-slate-500 text-center py-4">No questions to show in this filter.</div>`;
+        return;
+      }
+
+      items.forEach((item, i) => {
+        const statusBadge = item.status === "correct"
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">Correct</span>`
+          : item.status === "wrong"
+          ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Wrong</span>`
+          : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Timed Out</span>`;
+
+        const yourAns = item.selected !== null
+          ? `(${letters[item.selected]}) ${item.q.opts[item.selected]}`
+          : "No answer";
+
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5 text-sm";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#0c2340]">${item.q.sec} • Q${i + 1}</span>
+            ${statusBadge}
+          </div>
+          <div class="font-semibold text-slate-900">${item.q.q}</div>
+          <div class="text-xs text-slate-600">Your answer: <span class="font-semibold">${yourAns}</span></div>
+          <div class="text-xs text-emerald-800">Correct: <span class="font-semibold">(${letters[item.q.a]}) ${item.q.opts[item.q.a]}</span></div>
+          <div class="text-xs text-slate-500">${item.q.exp}</div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".review-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        reviewMode = btn.dataset.review;
+        document.querySelectorAll(".review-tab").forEach(b => {
+          b.className = "review-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700";
+        });
+        btn.className = "review-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0c2340] text-white";
+        renderReviewList();
+      });
+    });
+
+    // Keyboard shortcuts (A/B/C/D or 1/2/3/4, Enter for next)
+    document.addEventListener("keydown", e => {
+      if (quizScreen.classList.contains("hidden") || isPaused) return;
+      const key = e.key.toLowerCase();
+      if (!questionLocked) {
+        if (key === "1" || key === "a") selectOption(0);
+        else if (key === "2" || key === "b") selectOption(1);
+        else if (key === "3" || key === "c") selectOption(2);
+        else if (key === "4" || key === "d") selectOption(3);
+      } else if (key === "enter" || key === "arrowright") {
+        goNext();
+      }
+    });
+
+    // Init
+    buildSectionButtons();
+  </script>
+</body>
+</html>
