@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETEA PST &amp; CT Online Mock Tests — Zahoor Ali Mehdi</title>
+<style>
+  :root {
+    --accent: #0f2957;
+    --accent2: #1e40af;
+    --soft: #eff6ff;
+    --gold: #d97706;
+    --ok: #15803d;
+    --bad: #b91c1c;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: linear-gradient(135deg, #0b1f44 0%, var(--accent) 60%, var(--accent2) 100%);
+    color: #fff;
+    padding: 14px 16px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .hdr-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+  }
+  .zm-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #064e3b, #022c22);
+    border: 2.5px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: #fde68a;
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 17px; font-weight: 900; line-height: 1.15; }
+  .brand span { font-size: 11.5px; color: #fde68a; font-weight: 600; }
+  .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .wa-btn {
+    background: #16a34a;
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: 1.5px solid rgba(255,255,255,0.65);
+    white-space: nowrap;
+  }
+  .timer-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid #fde68a;
+    color: #fde68a;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    display: none;
+  }
+  .timer-pill.warn { background: #b91c1c; border-color: #fff; color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.65; } }
+
+  main { max-width: 1020px; width: 100%; margin: 18px auto; padding: 0 14px 36px; flex: 1; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .hero {
+    text-align: center;
+    padding: 26px 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-top: 5px solid var(--gold);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #d97706;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .hero h2 { font-size: 26px; font-weight: 900; color: #0f2957; margin-bottom: 6px; }
+  .hero p { color: var(--muted); font-size: 14.5px; max-width: 680px; margin: 0 auto 14px; }
+  .urdu-strip {
+    background: #0f2957;
+    color: #fde68a;
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    direction: rtl;
+    margin: 0 auto 18px;
+    max-width: 680px;
+  }
+  .name-row {
+    max-width: 420px;
+    margin: 0 auto 20px;
+    text-align: left;
+  }
+  .name-row label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .name-row input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .name-row input:focus { border-color: #1e40af; }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .test-card {
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    text-align: left;
+    background: #fff;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .test-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
+  .test-card.pst { border-top: 6px solid #0f2957; }
+  .test-card.ct { border-top: 6px solid #064e3b; }
+  .test-card h3 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+  .test-card.pst h3 { color: #0f2957; }
+  .test-card.ct h3 { color: #064e3b; }
+  .pill-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .pill-meta span {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+    text-decoration: none;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn-pst { background: #0f2957; color: #fff; width: 100%; }
+  .btn-ct { background: #064e3b; color: #fff; width: 100%; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-warn { background: #d97706; color: #fff; }
+  .btn-danger { background: #b91c1c; color: #fff; }
+  .btn-ok { background: #15803d; color: #fff; }
+
+  /* Test View */
+  #testView { display: none; }
+  .cbt-layout { display: grid; grid-template-columns: 1fr 270px; gap: 16px; align-items: start; }
+  @media (max-width: 820px) {
+    .cbt-layout { grid-template-columns: 1fr; }
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .sec-chip {
+    background: var(--accent);
+    color: #fde68a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .q-progress { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .q-text { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 16px; line-height: 1.4; }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all .12s;
+  }
+  .opt-btn:hover { border-color: var(--accent2); background: var(--soft); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--soft); color: var(--accent); font-weight: 800; }
+  .opt-key {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #0f172a;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected .opt-key { background: var(--accent); color: #fde68a; }
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1.5px solid #e2e8f0;
+  }
+  .pal-card h4 { font-size: 13.5px; font-weight: 900; margin-bottom: 8px; color: var(--accent); }
+  .pal-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 3px; vertical-align: middle; }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .pal-btn {
+    padding: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+  }
+  .pal-btn.ans { background: #15803d; color: #fff; border-color: #15803d; }
+  .pal-btn.rev { background: #d97706; color: #fff; border-color: #d97706; }
+  .pal-btn.cur { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+
+  /* Result View */
+  #resultView { display: none; }
+  .res-hero {
+    text-align: center;
+    padding: 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    border-bottom: 4px solid var(--gold);
+    margin-bottom: 16px;
+  }
+  .res-hero h2 { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+  .score-big { font-size: 46px; font-weight: 900; color: #fde68a; line-height: 1.1; margin: 6px 0; }
+  .status-pill {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    margin-top: 6px;
+  }
+  .status-pass { background: #16a34a; color: #fff; }
+  .status-fail { background: #dc2626; color: #fff; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .st-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center; }
+  .st-box .n { font-size: 22px; font-weight: 900; }
+  .st-box .l { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .sec-row { margin-bottom: 10px; }
+  .sec-row-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+  .bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent2); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+  .rev-item {
+    border: 1.2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .rev-item.ok { border-left: 5px solid #15803d; background: #f0fdf4; }
+  .rev-item.bad { border-left: 5px solid #b91c1c; background: #fef2f2; }
+  .rev-item.skip { border-left: 5px solid #64748b; background: #f8fafc; }
+  .rev-q { font-weight: 800; font-size: 14.5px; margin-bottom: 6px; }
+  .rev-meta { font-size: 13px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid #cbd5e1;
+    background: #fff;
+  }
+  footer a { color: #0f2957; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <a class="brand" href="https://youtube.com/@zahooralimehdi?si=6GBrwnXCgtx3CuTj" target="_blank" rel="noopener">
+      <div class="zm-badge">ZM</div>
+      <div>
+        <h1>Zahoor Ali Mehdi</h1>
+        <span>ETEA Online CBT Portal &bull; @zahooralimehdi</span>
+      </div>
+    </a>
+    <div class="hdr-actions">
+      <div class="timer-pill" id="timerPill">90:00</div>
+      <a class="wa-btn" href="https://wa.me/923431967009" target="_blank" rel="noopener">WhatsApp: 03431967009</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME VIEW -->
+  <section id="homeView" class="card hero">
+    <div class="hero-tag">OFFICIAL KPK ETEA PATTERN &bull; 2026–27 EDITION</div>
+    <h2>KPK ETEA Teaching Jobs Online Mock Tests</h2>
+    <p>Attempt full 100-MCQ computer-based tests with a live 90-minute timer, section-wise score breakdown, instant Answer Key review, and WhatsApp score sharing.</p>
+    <div class="urdu-strip">ایٹا، این ٹی ایس ٹیسٹ اور کے پی کے بورڈ کی تیاری کے لیے &bull; واٹس ایپ: 03431967009</div>
+
+    <div class="name-row">
+      <label for="studentName">Your Name (Optional — shown on Result Card)</label>
+      <input id="studentName" type="text" placeholder="e.g. Muhammad Ali / District Peshawar">
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card pst">
+        <h3>ETEA PST (BPS-12)</h3>
+        <p style="font-size:13.5px;color:#475569;margin-bottom:4px;">Primary School Teacher — Official Full Mock Test</p>
+        <div class="pill-meta">
+          <span>100 MCQs</span><span>90 Min</span><span>English 25</span><span>Maths 25</span><span>Science 20</span><span>SS / Ped / GK 30</span>
+        </div>
+        <button class="btn btn-pst" onclick="startTest('pst')">Start PST Mock Test &rarr;</button>
+      </div>
+      <div class="test-card ct">
+        <h3>ETEA CT (BPS-15)</h3>
+        <p style="font-size:13.5px;color:#475569;margin-bottom:4px;">Certified Teacher — KPK Board &amp; Treasure of Knowledge Level</p>
+        <div class="pill-meta">
+          <span>100 MCQs</span><span>90 Min</span><span>English 25</span><span>Maths 25</span><span>Science 20</span><span>SS / Ped / GK 30</span>
+        </div>
+        <button class="btn btn-ct" onclick="startTest('ct')">Start CT Mock Test &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST VIEW -->
+  <section id="testView">
+    <div class="cbt-layout">
+      <div class="card">
+        <div class="q-top">
+          <span class="sec-chip" id="secChip">English</span>
+          <span class="q-progress" id="qProgress">Question 1 of 100</span>
+        </div>
+        <div class="q-text" id="qText">Loading...</div>
+        <div class="opt-list" id="optList"></div>
+        <div class="nav-bar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline" id="prevBtn" onclick="go(-1)">&larr; Previous</button>
+            <button class="btn btn-warn" id="revBtn" onclick="toggleReview()">Mark Review</button>
+            <button class="btn btn-outline" onclick="clearChoice()">Clear</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="nextBtn" onclick="go(1)">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pal-card">
+        <h4 id="palTitle">Question Palette</h4>
+        <div class="pal-legend">
+          <span><i class="dot" style="background:#15803d"></i>Answered (<b id="cntAns">0</b>)</span>
+          <span><i class="dot" style="background:#d97706"></i>Review (<b id="cntRev">0</b>)</span>
+          <span><i class="dot" style="background:#cbd5e1"></i>Left (<b id="cntLeft">100</b>)</span>
+        </div>
+        <div class="pal-grid" id="palGrid"></div>
+        <button class="btn btn-danger" style="width:100%;margin-bottom:8px;" onclick="confirmSubmit()">Submit Test &amp; See Result</button>
+        <button class="btn btn-outline" style="width:100%;font-size:12.5px;padding:8px;" onclick="backHome()">&larr; Change Test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="resultView">
+    <div class="card">
+      <div class="res-hero">
+        <div style="font-size:12.5px;font-weight:800;letter-spacing:0.5px;opacity:0.9;" id="resTestName">ETEA MOCK TEST RESULT</div>
+        <h2 id="resStudent">Candidate Score Report</h2>
+        <div class="score-big" id="resScore">0 / 100</div>
+        <div style="font-size:15px;font-weight:700;" id="resPct">0% &bull; Time Taken: 00:00</div>
+        <div class="status-pill status-pass" id="resStatus">PASSED</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="st-box"><div class="n" style="color:#15803d" id="stRight">0</div><div class="l">Correct</div></div>
+        <div class="st-box"><div class="n" style="color:#b91c1c" id="stWrong">0</div><div class="l">Wrong</div></div>
+        <div class="st-box"><div class="n" style="color:#64748b" id="stSkip">0</div><div class="l">Unanswered</div></div>
+        <div class="st-box"><div class="n" style="color:#0f2957" id="stTotal">100</div><div class="l">Total MCQs</div></div>
+      </div>
+
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:10px;color:var(--accent);">Section-Wise Performance</h3>
+      <div id="secBreakdown"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;">
+        <a class="btn btn-ok" id="waShareBtn" href="#" target="_blank" rel="noopener">Share Score on WhatsApp</a>
+        <button class="btn btn-primary" onclick="startTest(currentKey)">Retake Test</button>
+        <button class="btn btn-outline" onclick="backHome()">Home / Switch Test</button>
+      </div>
+
+      <h3 style="font-size:16px;font-weight:900;margin-top:20px;color:var(--accent);">Complete Answer Key &amp; Review</h3>
+      <div class="filter-bar">
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;" onclick="renderReview('all')">All (100)</button>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;" onclick="renderReview('wrong')">Wrong Only</button>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;" onclick="renderReview('correct')">Correct Only</button>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:12.5px;" onclick="renderReview('skip')">Unanswered</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Prepared by <a href="https://youtube.com/@zahooralimehdi?si=6GBrwnXCgtx3CuTj" target="_blank" rel="noopener">Zahoor Ali Mehdi (@zahooralimehdi)</a> &bull;
+  WhatsApp: <a href="https://wa.me/923431967009" target="_blank" rel="noopener">03431967009</a> &bull;
+  For ETEA &amp; NTS Teaching Jobs Preparation
+</footer>
+
+<script>
+const TESTS = {"pst": {"title": "ETEA PST (BPS-12) Full Mock Test", "short": "PST (BPS-12)", "accent": "#0f2957", "accent2": "#1e40af", "soft": "#eff6ff", "questions": [{"id": 1, "s": "English", "q": "Choose the correct synonym of 'CANDID':", "o": ["Frank", "Cruel", "Shy", "Silent"], "a": 0, "k": "A"}, {"id": 2, "s": "English", "q": "Choose the correct antonym of 'ANCIENT':", "o": ["Classic", "Modern", "Historic", "Old"], "a": 1, "k": "B"}, {"id": 3, "s": "English", "q": "He is very good ___ mathematics.", "o": ["in", "on", "for", "at"], "a": 3, "k": "D"}, {"id": 4, "s": "English", "q": "She has been living in Peshawar ___ 2018.", "o": ["for", "by", "since", "from"], "a": 2, "k": "C"}, {"id": 5, "s": "English", "q": "Choose the correctly spelled word:", "o": ["Acomodate", "Accomodate", "Acommodate", "Accommodate"], "a": 3, "k": "D"}, {"id": 6, "s": "English", "q": "Identify the passive voice of: 'Ali wrote a letter.'", "o": ["A letter is written by Ali.", "A letter was written by Ali.", "A letter has written by Ali.", "A letter was wrote by Ali."], "a": 1, "k": "B"}, {"id": 7, "s": "English", "q": "Identify the indirect speech: He said, 'I am busy now.'", "o": ["He said that he is busy now.", "He told he was busy then.", "He said that he was busy then.", "He said I was busy then."], "a": 2, "k": "C"}, {"id": 8, "s": "English", "q": "Which sentence contains a gerund?", "o": ["Swimming is a good exercise.", "They will swim tomorrow.", "She has swum across the river.", "He is swimming in the pool."], "a": 0, "k": "A"}, {"id": 9, "s": "English", "q": "The plural form of the noun 'Criterion' is:", "o": ["Criterion", "Criterias", "Criteria", "Criterions"], "a": 2, "k": "C"}, {"id": 10, "s": "English", "q": "Neither the teacher nor the students ___ present today.", "o": ["has been", "was", "is", "were"], "a": 3, "k": "D"}, {"id": 11, "s": "English", "q": "Choose the correct article: He is ___ honest man.", "o": ["the", "an", "a", "no article"], "a": 1, "k": "B"}, {"id": 12, "s": "English", "q": "What does the idiom 'Once in a blue moon' mean?", "o": ["Very rarely", "By accident", "Every week", "Very often"], "a": 0, "k": "A"}, {"id": 13, "s": "English", "q": "Which word is an abstract noun?", "o": ["Army", "Bravery", "Soldier", "Sword"], "a": 1, "k": "B"}, {"id": 14, "s": "English", "q": "Pick the correct antonym of 'EXPAND':", "o": ["Increase", "Enlarge", "Stretch", "Contract"], "a": 3, "k": "D"}, {"id": 15, "s": "English", "q": "Pick the correct synonym of 'ABUNDANT':", "o": ["Plentiful", "Empty", "Scarce", "Tiny"], "a": 0, "k": "A"}, {"id": 16, "s": "English", "q": "The train arrived ___ the station on time.", "o": ["over", "into", "at", "to"], "a": 2, "k": "C"}, {"id": 17, "s": "English", "q": "She prefers tea ___ coffee.", "o": ["over", "than", "from", "to"], "a": 3, "k": "D"}, {"id": 18, "s": "English", "q": "Identify the tense: 'They will have finished the work.'", "o": ["Present Perfect", "Future Perfect", "Past Perfect", "Future Continuous"], "a": 1, "k": "B"}, {"id": 19, "s": "English", "q": "Choose the comparative degree of the adjective 'Bad':", "o": ["Worse", "Worst", "Badder", "More bad"], "a": 0, "k": "A"}, {"id": 20, "s": "English", "q": "Which punctuation mark joins two closely related independent clauses?", "o": ["Exclamation (!)", "Question mark (?)", "Semicolon (;)", "Apostrophe (')"], "a": 2, "k": "C"}, {"id": 21, "s": "English", "q": "One who writes plays for the theatre is called a:", "o": ["Sculptor", "Playwright", "Novelist", "Biographer"], "a": 1, "k": "B"}, {"id": 22, "s": "English", "q": "The word 'Quickly' in 'She ran quickly' is an:", "o": ["Adverb", "Conjunction", "Adjective", "Pronoun"], "a": 0, "k": "A"}, {"id": 23, "s": "English", "q": "If it rains tomorrow, we ___ cancel the picnic.", "o": ["had", "would", "did", "will"], "a": 3, "k": "D"}, {"id": 24, "s": "English", "q": "Choose the correct antonym of 'OPTIMISTIC':", "o": ["Hopeful", "Confident", "Pessimistic", "Cheerful"], "a": 2, "k": "C"}, {"id": 25, "s": "English", "q": "The committee ___ divided in their opinions.", "o": ["were", "is", "has", "was"], "a": 0, "k": "A"}, {"id": 26, "s": "Mathematics", "q": "What is the value of 15% of 400?", "o": ["75", "60", "50", "45"], "a": 1, "k": "B"}, {"id": 27, "s": "Mathematics", "q": "What is the LCM of 12, 18, and 24?", "o": ["48", "36", "72", "96"], "a": 2, "k": "C"}, {"id": 28, "s": "Mathematics", "q": "What is the HCF of 24 and 36?", "o": ["24", "18", "6", "12"], "a": 3, "k": "D"}, {"id": 29, "s": "Mathematics", "q": "If 3x + 5 = 20, what is the value of x?", "o": ["5", "4", "6", "7"], "a": 0, "k": "A"}, {"id": 30, "s": "Mathematics", "q": "The sum of interior angles of a triangle is:", "o": ["90°", "180°", "360°", "270°"], "a": 1, "k": "B"}, {"id": 31, "s": "Mathematics", "q": "What is the area of a rectangle with length 12 cm and width 7 cm?", "o": ["72 cm²", "96 cm²", "38 cm²", "84 cm²"], "a": 3, "k": "D"}, {"id": 32, "s": "Mathematics", "q": "Convert the fraction 3/4 into a percentage:", "o": ["80%", "65%", "75%", "70%"], "a": 2, "k": "C"}, {"id": 33, "s": "Mathematics", "q": "What is the square root of 196?", "o": ["13", "12", "14", "16"], "a": 2, "k": "C"}, {"id": 34, "s": "Mathematics", "q": "Which of the following numbers is a prime number?", "o": ["33", "21", "27", "29"], "a": 3, "k": "D"}, {"id": 35, "s": "Mathematics", "q": "A car travels 180 km in 3 hours. What is its average speed?", "o": ["60 km/h", "50 km/h", "55 km/h", "65 km/h"], "a": 0, "k": "A"}, {"id": 36, "s": "Mathematics", "q": "If a shirt costs Rs. 800 and is sold at a 25% profit, its selling price is:", "o": ["Rs. 1,050", "Rs. 1,000", "Rs. 1,100", "Rs. 950"], "a": 1, "k": "B"}, {"id": 37, "s": "Mathematics", "q": "What is the perimeter of a square whose side length is 9 cm?", "o": ["27 cm", "81 cm", "36 cm", "18 cm"], "a": 2, "k": "C"}, {"id": 38, "s": "Mathematics", "q": "Evaluate: 2³ + 3² × 2 =", "o": ["18", "26", "34", "22"], "a": 1, "k": "B"}, {"id": 39, "s": "Mathematics", "q": "The ratio of 40 minutes to 2 hours in simplest form is:", "o": ["1 : 3", "1 : 4", "1 : 2", "2 : 3"], "a": 0, "k": "A"}, {"id": 40, "s": "Mathematics", "q": "What is the average of 10, 20, 30, 40, and 50?", "o": ["40", "25", "35", "30"], "a": 3, "k": "D"}, {"id": 41, "s": "Mathematics", "q": "If 5 workers complete a wall in 12 days, how many days will 10 workers take?", "o": ["6 days", "24 days", "4 days", "8 days"], "a": 0, "k": "A"}, {"id": 42, "s": "Mathematics", "q": "What is the volume of a cube with edge length 4 cm?", "o": ["16 cm³", "64 cm³", "32 cm³", "48 cm³"], "a": 1, "k": "B"}, {"id": 43, "s": "Mathematics", "q": "Solve for y: 2(y - 3) = 14", "o": ["7", "12", "10", "8"], "a": 2, "k": "C"}, {"id": 44, "s": "Mathematics", "q": "Which angle is strictly greater than 90° and less than 180°?", "o": ["Reflex angle", "Acute angle", "Right angle", "Obtuse angle"], "a": 3, "k": "D"}, {"id": 45, "s": "Mathematics", "q": "What is the multiplicative inverse (reciprocal) of 5/7?", "o": ["-5/7", "7/5", "-7/5", "1/5"], "a": 1, "k": "B"}, {"id": 46, "s": "Mathematics", "q": "What is 0.45 written as a fraction in simplest form?", "o": ["4/5", "9/10", "45/10", "9/20"], "a": 3, "k": "D"}, {"id": 47, "s": "Mathematics", "q": "If the radius of a circle is 7 cm, its circumference (π = 22/7) is:", "o": ["44 cm", "22 cm", "49 cm", "154 cm"], "a": 0, "k": "A"}, {"id": 48, "s": "Mathematics", "q": "Simplify: (-8) + (-5) - (-3) =", "o": ["-6", "-16", "-10", "10"], "a": 2, "k": "C"}, {"id": 49, "s": "Mathematics", "q": "What is the next number in the sequence: 2, 6, 12, 20, 30, ___?", "o": ["42", "38", "40", "44"], "a": 0, "k": "A"}, {"id": 50, "s": "Mathematics", "q": "The probability of getting a head when tossing a fair coin is:", "o": ["1/3", "1/2", "1", "1/4"], "a": 1, "k": "B"}, {"id": 51, "s": "General Science", "q": "Which organelle is known as the 'Powerhouse of the Cell'?", "o": ["Golgi body", "Nucleus", "Ribosome", "Mitochondria"], "a": 3, "k": "D"}, {"id": 52, "s": "General Science", "q": "What is the SI unit of electrical resistance?", "o": ["Watt", "Ampere", "Ohm", "Volt"], "a": 2, "k": "C"}, {"id": 53, "s": "General Science", "q": "Which gas makes up about 78% of Earth's dry atmosphere?", "o": ["Argon", "Oxygen", "Nitrogen", "Carbon dioxide"], "a": 2, "k": "C"}, {"id": 54, "s": "General Science", "q": "Which vitamin is synthesized in human skin upon sunlight exposure?", "o": ["Vitamin C", "Vitamin K", "Vitamin A", "Vitamin D"], "a": 3, "k": "D"}, {"id": 55, "s": "General Science", "q": "What is the chemical symbol for the element Sodium?", "o": ["Sn", "Na", "Sd", "So"], "a": 1, "k": "B"}, {"id": 56, "s": "General Science", "q": "Which blood cells are primarily responsible for fighting infections?", "o": ["White blood cells", "Red blood cells", "Platelets", "Plasma"], "a": 0, "k": "A"}, {"id": 57, "s": "General Science", "q": "The hardest naturally occurring mineral substance is:", "o": ["Quartz", "Diamond", "Iron", "Granite"], "a": 1, "k": "B"}, {"id": 58, "s": "General Science", "q": "Which instrument is used to measure atmospheric pressure?", "o": ["Thermometer", "Hygrometer", "Barometer", "Anemometer"], "a": 2, "k": "C"}, {"id": 59, "s": "General Science", "q": "Sound waves travel FASTEST through which medium?", "o": ["Solids", "Gases", "Vacuum", "Liquids"], "a": 0, "k": "A"}, {"id": 60, "s": "General Science", "q": "What is the normal healthy human body temperature in Celsius?", "o": ["35°C", "40°C", "39°C", "37°C"], "a": 3, "k": "D"}, {"id": 61, "s": "General Science", "q": "Plants absorb water and minerals from soil mainly through:", "o": ["Bark", "Stomata", "Petals", "Root hairs"], "a": 3, "k": "D"}, {"id": 62, "s": "General Science", "q": "Which planet in our Solar System is called the 'Red Planet'?", "o": ["Mercury", "Jupiter", "Mars", "Venus"], "a": 2, "k": "C"}, {"id": 63, "s": "General Science", "q": "Which mirror is used as a rear-view mirror in vehicles?", "o": ["Convex mirror", "Plane mirror", "Prism", "Concave mirror"], "a": 0, "k": "A"}, {"id": 64, "s": "General Science", "q": "The chemical formula of common table salt is:", "o": ["CaCO3", "NaCl", "NaOH", "HCl"], "a": 1, "k": "B"}, {"id": 65, "s": "General Science", "q": "Deficiency of iron in the human diet causes:", "o": ["Anemia", "Goiter", "Rickets", "Scurvy"], "a": 0, "k": "A"}, {"id": 66, "s": "General Science", "q": "Which part of the human brain controls balance and coordination?", "o": ["Medulla", "Hypothalamus", "Cerebrum", "Cerebellum"], "a": 3, "k": "D"}, {"id": 67, "s": "General Science", "q": "What type of energy is stored in a stretched rubber band?", "o": ["Kinetic energy", "Potential energy", "Sound energy", "Thermal energy"], "a": 1, "k": "B"}, {"id": 68, "s": "General Science", "q": "The green pigment in leaves that traps sunlight is:", "o": ["Carotene", "Hemoglobin", "Chlorophyll", "Melanin"], "a": 2, "k": "C"}, {"id": 69, "s": "General Science", "q": "Which acid is naturally found inside lemon juice?", "o": ["Citric acid", "Acetic acid", "Lactic acid", "Sulfuric acid"], "a": 0, "k": "A"}, {"id": 70, "s": "General Science", "q": "Which blood group is known as the 'Universal Donor'?", "o": ["AB positive", "B negative", "A positive", "O negative"], "a": 3, "k": "D"}, {"id": 71, "s": "Social Studies", "q": "The Khyber Pass connects Pakistan directly with:", "o": ["Iran", "Afghanistan", "China", "India"], "a": 1, "k": "B"}, {"id": 72, "s": "Social Studies", "q": "Tirich Mir, the highest peak of the Hindu Kush, is in district:", "o": ["Dir", "Kohistan", "Chitral", "Swat"], "a": 2, "k": "C"}, {"id": 73, "s": "Social Studies", "q": "Tarbela Dam is constructed on which major river?", "o": ["River Indus", "River Swat", "River Jhelum", "River Kabul"], "a": 0, "k": "A"}, {"id": 74, "s": "Social Studies", "q": "Under which Constitutional Amendment was NWFP renamed Khyber Pakhtunkhwa?", "o": ["19th Amendment", "18th Amendment (2010)", "17th Amendment", "25th Amendment"], "a": 1, "k": "B"}, {"id": 75, "s": "Social Studies", "q": "The former FATA was merged into Khyber Pakhtunkhwa through the:", "o": ["18th Amendment", "22nd Amendment", "21st Amendment", "25th Amendment (2018)"], "a": 3, "k": "D"}, {"id": 76, "s": "Social Studies", "q": "The Karakoram Highway connects Pakistan with:", "o": ["Afghanistan", "Iran", "China", "Tajikistan"], "a": 2, "k": "C"}, {"id": 77, "s": "Social Studies", "q": "Which mountain range separates Pakistan from Afghanistan in the northwest?", "o": ["Hindu Kush / Spin Ghar", "Himalayas", "Salt Range", "Makran Range"], "a": 0, "k": "A"}, {"id": 78, "s": "Social Studies", "q": "The famous Kalash valleys (Bumburet, Rumbur, Birir) lie in district:", "o": ["Swat", "Chitral", "Mansehra", "Abbottabad"], "a": 1, "k": "B"}, {"id": 79, "s": "Social Studies", "q": "Which city is the provincial capital of Khyber Pakhtunkhwa?", "o": ["Mardan", "Kohat", "Peshawar", "Abbottabad"], "a": 2, "k": "C"}, {"id": 80, "s": "Social Studies", "q": "The Indus Waters Treaty between Pakistan and India was signed in:", "o": ["1973", "1956", "1965", "1960"], "a": 3, "k": "D"}, {"id": 81, "s": "Pedagogy", "q": "In Bloom's original taxonomy, the LOWEST cognitive level is:", "o": ["Application", "Analysis", "Knowledge", "Comprehension"], "a": 2, "k": "C"}, {"id": 82, "s": "Pedagogy", "q": "The educational slogan 'Learning by Doing' is associated with:", "o": ["B. F. Skinner", "John Dewey", "Sigmund Freud", "Ivan Pavlov"], "a": 1, "k": "B"}, {"id": 83, "s": "Pedagogy", "q": "Who introduced the concept of 'Zone of Proximal Development' (ZPD)?", "o": ["Jerome Bruner", "Howard Gardner", "Jean Piaget", "Lev Vygotsky"], "a": 3, "k": "D"}, {"id": 84, "s": "Pedagogy", "q": "According to Piaget, the Concrete Operational stage covers ages:", "o": ["7 to 11 years", "2 to 7 years", "11 years and above", "0 to 2 years"], "a": 0, "k": "A"}, {"id": 85, "s": "Pedagogy", "q": "Formative assessment is primarily conducted:", "o": ["To rank schools", "Only at year-end", "During teaching to improve learning", "Only for admission"], "a": 2, "k": "C"}, {"id": 86, "s": "Pedagogy", "q": "Who established the very first Kindergarten school in Germany (1837)?", "o": ["John Locke", "Friedrich Froebel", "Jean Rousseau", "Maria Montessori"], "a": 1, "k": "B"}, {"id": 87, "s": "Pedagogy", "q": "Which of the following is an audio-visual teaching aid?", "o": ["Educational video", "Textbook", "Printed chart", "Radio"], "a": 0, "k": "A"}, {"id": 88, "s": "Pedagogy", "q": "Summative assessment is best exemplified by a:", "o": ["Daily oral check", "Peer feedback", "Exit ticket", "Final annual board exam"], "a": 3, "k": "D"}, {"id": 89, "s": "Pedagogy", "q": "Maslow's Hierarchy places which human need at the very bottom?", "o": ["Esteem needs", "Self-actualization", "Physiological needs", "Love and belonging"], "a": 2, "k": "C"}, {"id": 90, "s": "Pedagogy", "q": "A written plan specifying SLOs, methods, and activities for one class is a:", "o": ["Curriculum", "Lesson plan", "Syllabus", "Timetable"], "a": 1, "k": "B"}, {"id": 91, "s": "General Knowledge — Pak Studies & Islamiat", "q": "The Lahore Resolution was unanimously passed on:", "o": ["23 March 1940", "23 March 1956", "14 August 1947", "16 October 1951"], "a": 0, "k": "A"}, {"id": 92, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Who presented the historic Allahabad Address in December 1930?", "o": ["Quaid-e-Azam", "Sir Syed Ahmad Khan", "Liaquat Ali Khan", "Allama Iqbal"], "a": 3, "k": "D"}, {"id": 93, "s": "General Knowledge — Pak Studies & Islamiat", "q": "The first Constitution of Pakistan was enforced in:", "o": ["1973", "1962", "1956", "1949"], "a": 2, "k": "C"}, {"id": 94, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Who was the very first Governor-General of Pakistan?", "o": ["Khawaja Nazimuddin", "Iskander Mirza", "Liaquat Ali Khan", "Quaid-e-Azam Muhammad Ali Jinnah"], "a": 3, "k": "D"}, {"id": 95, "s": "General Knowledge — Pak Studies & Islamiat", "q": "What is the highest military award of Pakistan?", "o": ["Tamgha-e-Basalat", "Nishan-e-Haider", "Sitara-e-Jurat", "Hilal-e-Pakistan"], "a": 1, "k": "B"}, {"id": 96, "s": "General Knowledge — Pak Studies & Islamiat", "q": "How many total Surahs (chapters) are in the Holy Quran?", "o": ["114 Surahs", "116 Surahs", "110 Surahs", "112 Surahs"], "a": 0, "k": "A"}, {"id": 97, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Which Surah is known as 'Umm-ul-Kitab' (Mother of the Book)?", "o": ["Surah Al-Baqarah", "Surah Al-Ikhlas", "Surah Yasin", "Surah Al-Fatihah"], "a": 3, "k": "D"}, {"id": 98, "s": "General Knowledge — Pak Studies & Islamiat", "q": "The Battle of Badr took place in which year of Hijrah?", "o": ["2 AH", "3 AH", "5 AH", "1 AH"], "a": 0, "k": "A"}, {"id": 99, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Which single Surah of the Holy Quran does NOT start with Bismillah?", "o": ["Surah Al-Kahf", "Surah At-Tawbah", "Surah An-Naml", "Surah Al-Mulk"], "a": 1, "k": "B"}, {"id": 100, "s": "General Knowledge — Pak Studies & Islamiat", "q": "What is the mandatory annual rate of Zakat on eligible wealth?", "o": ["10%", "1.5%", "2.5%", "5%"], "a": 2, "k": "C"}]}, "ct": {"title": "ETEA CT (BPS-15) Full Mock Test", "short": "CT (BPS-15)", "accent": "#064e3b", "accent2": "#047857", "soft": "#ecfdf5", "questions": [{"id": 1, "s": "English", "q": "Choose the correct synonym of 'METICULOUS':", "o": ["Hasty", "Careful and thorough", "Lazy", "Careless"], "a": 1, "k": "B"}, {"id": 2, "s": "English", "q": "Choose the correct antonym of 'TRANSPARENT':", "o": ["Clear", "Polished", "Opaque", "Bright"], "a": 2, "k": "C"}, {"id": 3, "s": "English", "q": "He is accustomed ___ waking up early for Fajr.", "o": ["to", "at", "for", "with"], "a": 0, "k": "A"}, {"id": 4, "s": "English", "q": "The thief broke ___ the house at midnight.", "o": ["out", "over", "in", "into"], "a": 3, "k": "D"}, {"id": 5, "s": "English", "q": "Choose the correctly spelled word:", "o": ["Mischevious", "Mischievious", "Mischievous", "Mischevous"], "a": 2, "k": "C"}, {"id": 6, "s": "English", "q": "Convert to passive voice: 'The teacher is checking the papers.'", "o": ["The papers have been checked by the teacher.", "The papers are being checked by the teacher.", "The papers were checked by the teacher.", "The papers are checked by the teacher."], "a": 1, "k": "B"}, {"id": 7, "s": "English", "q": "Convert to indirect speech: She said, 'Do you like tea?'", "o": ["She asked that do I like tea.", "She told me if I like tea.", "She asked do you like tea.", "She asked if I liked tea."], "a": 3, "k": "D"}, {"id": 8, "s": "English", "q": "Which sentence uses a conditional Type-3 structure?", "o": ["If he had studied, he would have passed.", "If he studied, he would pass.", "If he studies, he will pass.", "If he studies, he passes."], "a": 0, "k": "A"}, {"id": 9, "s": "English", "q": "The singular form of the noun 'Phenomena' is:", "o": ["Phenomenal", "Phenomenas", "Phenomen", "Phenomenon"], "a": 3, "k": "D"}, {"id": 10, "s": "English", "q": "Hardly had I reached the station ___ the train departed.", "o": ["when", "while", "then", "than"], "a": 0, "k": "A"}, {"id": 11, "s": "English", "q": "Identify the figure of speech: 'Time is a thief.'", "o": ["Hyperbole", "Metaphor", "Simile", "Personification"], "a": 1, "k": "B"}, {"id": 12, "s": "English", "q": "What does the idiom 'To burn the midnight oil' mean?", "o": ["To start a fire", "To sleep early", "To work or study late at night", "To waste money"], "a": 2, "k": "C"}, {"id": 13, "s": "English", "q": "The jury ___ unanimous in delivering its final verdict.", "o": ["are", "was", "were", "have been"], "a": 1, "k": "B"}, {"id": 14, "s": "English", "q": "Choose the synonym of 'PRAGMATIC':", "o": ["Practical", "Idealistic", "Dreamy", "Unrealistic"], "a": 0, "k": "A"}, {"id": 15, "s": "English", "q": "Choose the antonym of 'BENEVOLENT':", "o": ["Generous", "Kind", "Malevolent", "Helpful"], "a": 2, "k": "C"}, {"id": 16, "s": "English", "q": "He prevented me ___ going to the flooded river.", "o": ["with", "to", "by", "from"], "a": 3, "k": "D"}, {"id": 17, "s": "English", "q": "Identify the tense: 'By next June, she will have been teaching for ten years.'", "o": ["Present Perfect Continuous", "Past Perfect Continuous", "Future Perfect Continuous", "Future Perfect"], "a": 2, "k": "C"}, {"id": 18, "s": "English", "q": "Choose the superlative degree of 'Little':", "o": ["Littlest", "Least", "Less", "Lesser"], "a": 1, "k": "B"}, {"id": 19, "s": "English", "q": "One who knows many languages fluently is called a:", "o": ["Philatelist", "Cartographer", "Monolingual", "Polyglot"], "a": 3, "k": "D"}, {"id": 20, "s": "English", "q": "In 'The barking dog scared the child,' the word 'barking' is a:", "o": ["Participle", "Gerund", "Infinitive", "Conjunction"], "a": 0, "k": "A"}, {"id": 21, "s": "English", "q": "Each of the candidates ___ required to bring original documents.", "o": ["is", "are", "have been", "were"], "a": 0, "k": "A"}, {"id": 22, "s": "English", "q": "Which punctuation mark is used to introduce a formal list?", "o": ["Apostrophe (')", "Semicolon (;)", "Colon (:)", "Hyphen (-)"], "a": 2, "k": "C"}, {"id": 23, "s": "English", "q": "Select the correct meaning of the phrasal verb 'Call off':", "o": ["Postpone", "Invite", "Shout", "Cancel"], "a": 3, "k": "D"}, {"id": 24, "s": "English", "q": "She insisted ___ paying the restaurant bill herself.", "o": ["with", "on", "at", "for"], "a": 1, "k": "B"}, {"id": 25, "s": "English", "q": "Which sentence is grammatically CORRECT?", "o": ["He is senior to me.", "He is senior than me.", "He is senior from me.", "He is more senior than me."], "a": 0, "k": "A"}, {"id": 26, "s": "Mathematics", "q": "If x + 1/x = 4, what is the value of x² + 1/x²?", "o": ["16", "12", "14", "18"], "a": 2, "k": "C"}, {"id": 27, "s": "Mathematics", "q": "What is the simple interest on Rs. 5,000 at 8% per annum for 3 years?", "o": ["Rs. 1,000", "Rs. 1,400", "Rs. 1,500", "Rs. 1,200"], "a": 3, "k": "D"}, {"id": 28, "s": "Mathematics", "q": "Factorize: x² - 9x + 20", "o": ["(x - 4)(x + 5)", "(x - 4)(x - 5)", "(x + 4)(x + 5)", "(x - 2)(x - 10)"], "a": 1, "k": "B"}, {"id": 29, "s": "Mathematics", "q": "What is the sum of interior angles of a regular pentagon?", "o": ["720°", "540°", "480°", "360°"], "a": 1, "k": "B"}, {"id": 30, "s": "Mathematics", "q": "If log₁₀(x) = 3, what is the value of x?", "o": ["1000", "100", "30", "300"], "a": 0, "k": "A"}, {"id": 31, "s": "Mathematics", "q": "What is the area of a triangle with base 14 cm and height 10 cm?", "o": ["140 cm²", "48 cm²", "70 cm²", "24 cm²"], "a": 2, "k": "C"}, {"id": 32, "s": "Mathematics", "q": "If 2^(x+1) = 32, what is the value of x?", "o": ["6", "5", "3", "4"], "a": 3, "k": "D"}, {"id": 33, "s": "Mathematics", "q": "A shopkeeper buys an item for Rs. 600 and sells it for Rs. 510. The loss % is:", "o": ["10%", "12%", "18%", "15%"], "a": 3, "k": "D"}, {"id": 34, "s": "Mathematics", "q": "The slope of the line y = 3x - 7 is:", "o": ["3", "-3", "7", "-7"], "a": 0, "k": "A"}, {"id": 35, "s": "Mathematics", "q": "What is the median of the data set: 7, 3, 9, 5, 11?", "o": ["5", "7", "6", "9"], "a": 1, "k": "B"}, {"id": 36, "s": "Mathematics", "q": "What is the mode of: 4, 2, 7, 4, 9, 4, 2, 8?", "o": ["7", "8", "4", "2"], "a": 2, "k": "C"}, {"id": 37, "s": "Mathematics", "q": "What is the circumference of a circle with diameter 14 cm (π = 22/7)?", "o": ["44 cm", "154 cm", "22 cm", "88 cm"], "a": 0, "k": "A"}, {"id": 38, "s": "Mathematics", "q": "If A = {1, 2, 3} and B = {3, 4, 5}, then A ∩ B is:", "o": ["{1, 2}", "{4, 5}", "{3}", "{1, 2, 3, 4, 5}"], "a": 2, "k": "C"}, {"id": 39, "s": "Mathematics", "q": "What is the value of (3² × 3³) ÷ 3⁴?", "o": ["1", "3", "9", "27"], "a": 1, "k": "B"}, {"id": 40, "s": "Mathematics", "q": "The sum of two complementary angles is always:", "o": ["360°", "180°", "270°", "90°"], "a": 3, "k": "D"}, {"id": 41, "s": "Mathematics", "q": "In a right triangle with perpendicular 6 cm and base 8 cm, the hypotenuse is:", "o": ["9 cm", "12 cm", "10 cm", "14 cm"], "a": 2, "k": "C"}, {"id": 42, "s": "Mathematics", "q": "If 3 : x :: 9 : 15, what is the value of x?", "o": ["6", "7", "3", "5"], "a": 3, "k": "D"}, {"id": 43, "s": "Mathematics", "q": "What is the additive inverse of -7/9?", "o": ["7/9", "0", "9/7", "-9/7"], "a": 0, "k": "A"}, {"id": 44, "s": "Mathematics", "q": "A train 120 m long crosses a pole in 6 seconds. Its speed is:", "o": ["30 m/s", "20 m/s", "25 m/s", "15 m/s"], "a": 1, "k": "B"}, {"id": 45, "s": "Mathematics", "q": "Evaluate: (a + b)² - (a - b)² =", "o": ["4ab", "0", "2ab", "2a² + 2b²"], "a": 0, "k": "A"}, {"id": 46, "s": "Mathematics", "q": "What is 20% of 20% of 500?", "o": ["10", "40", "25", "20"], "a": 3, "k": "D"}, {"id": 47, "s": "Mathematics", "q": "The diagonal of a square of side 5 cm is:", "o": ["25 cm", "10 cm", "5√2 cm", "5√3 cm"], "a": 2, "k": "C"}, {"id": 48, "s": "Mathematics", "q": "How many subsets does a set with 3 elements have?", "o": ["3", "8", "9", "6"], "a": 1, "k": "B"}, {"id": 49, "s": "Mathematics", "q": "If 4 pens cost Rs. 100, what is the cost of 10 pens?", "o": ["Rs. 240", "Rs. 200", "Rs. 250", "Rs. 300"], "a": 2, "k": "C"}, {"id": 50, "s": "Mathematics", "q": "What is the value of 0! (zero factorial)?", "o": ["1", "Undefined", "10", "0"], "a": 0, "k": "A"}, {"id": 51, "s": "General Science", "q": "What is the SI unit of Force?", "o": ["Joule", "Watt", "Pascal", "Newton"], "a": 3, "k": "D"}, {"id": 52, "s": "General Science", "q": "Which gas is primarily responsible for the Greenhouse Effect?", "o": ["Oxygen", "Carbon dioxide (CO₂)", "Nitrogen", "Hydrogen"], "a": 1, "k": "B"}, {"id": 53, "s": "General Science", "q": "The pH value of pure neutral distilled water at 25°C is:", "o": ["5", "8", "7", "6"], "a": 2, "k": "C"}, {"id": 54, "s": "General Science", "q": "Which part of a plant transports water and minerals upward from roots?", "o": ["Phloem", "Cortex", "Epidermis", "Xylem"], "a": 3, "k": "D"}, {"id": 55, "s": "General Science", "q": "Which disease is caused by a deficiency of Insulin?", "o": ["Scurvy", "Diabetes mellitus", "Anemia", "Rickets"], "a": 1, "k": "B"}, {"id": 56, "s": "General Science", "q": "Which layer of Earth's atmosphere contains the Ozone layer?", "o": ["Stratosphere", "Troposphere", "Thermosphere", "Mesosphere"], "a": 0, "k": "A"}, {"id": 57, "s": "General Science", "q": "What is the atomic number of Carbon?", "o": ["8", "6", "14", "12"], "a": 1, "k": "B"}, {"id": 58, "s": "General Science", "q": "Which mirror is used by dentists to see enlarged images of teeth?", "o": ["Concave mirror", "Convex mirror", "Glass slab", "Plane mirror"], "a": 0, "k": "A"}, {"id": 59, "s": "General Science", "q": "The process by which liquid turns directly into vapor below boiling point is:", "o": ["Condensation", "Sublimation", "Evaporation", "Freezing"], "a": 2, "k": "C"}, {"id": 60, "s": "General Science", "q": "Which vitamin is essential for proper blood clotting?", "o": ["Vitamin B", "Vitamin C", "Vitamin D", "Vitamin K"], "a": 3, "k": "D"}, {"id": 61, "s": "General Science", "q": "What is the speed of light in vacuum (approximately)?", "o": ["3 × 10⁸ m/s", "3 × 10¹⁰ m/s", "3 × 10⁶ m/s", "3 × 10⁵ m/s"], "a": 0, "k": "A"}, {"id": 62, "s": "General Science", "q": "Which metal remains liquid at normal room temperature?", "o": ["Aluminum", "Sodium", "Copper", "Mercury"], "a": 3, "k": "D"}, {"id": 63, "s": "General Science", "q": "Which organ in the human body produces Bile juice?", "o": ["Pancreas", "Stomach", "Liver", "Kidney"], "a": 2, "k": "C"}, {"id": 64, "s": "General Science", "q": "Newton's First Law of Motion is also known as the Law of:", "o": ["Acceleration", "Inertia", "Action-Reaction", "Gravitation"], "a": 1, "k": "B"}, {"id": 65, "s": "General Science", "q": "Which component of blood helps in clotting at wound sites?", "o": ["WBCs", "Lymph", "Platelets", "RBCs"], "a": 2, "k": "C"}, {"id": 66, "s": "General Science", "q": "The chemical formula of Baking Soda is:", "o": ["CaO", "Na₂CO₃", "NaCl", "NaHCO₃"], "a": 3, "k": "D"}, {"id": 67, "s": "General Science", "q": "Which renewable energy source converts sunlight directly into electricity?", "o": ["Solar photovoltaic cell", "Tidal dam", "Wind turbine", "Geothermal plant"], "a": 0, "k": "A"}, {"id": 68, "s": "General Science", "q": "The basic structural and functional unit of the nervous system is:", "o": ["Nephron", "Neuron", "Alveolus", "Osteocyte"], "a": 1, "k": "B"}, {"id": 69, "s": "General Science", "q": "Sound intensity (loudness) is measured in which unit?", "o": ["Joule", "Decibel (dB)", "Hertz (Hz)", "Meter"], "a": 1, "k": "B"}, {"id": 70, "s": "General Science", "q": "Which gland is known as the 'Master Gland' of the human body?", "o": ["Pituitary gland", "Salivary gland", "Adrenal gland", "Thyroid gland"], "a": 0, "k": "A"}, {"id": 71, "s": "Social Studies", "q": "Which mountain pass links Chitral with Gilgit-Baltistan?", "o": ["Bolan Pass", "Khyber Pass", "Shandur Pass", "Tochi Pass"], "a": 2, "k": "C"}, {"id": 72, "s": "Social Studies", "q": "The total length of Pakistan's coastline along the Arabian Sea is about:", "o": ["1,450 km", "2,100 km", "750 km", "1,046 km"], "a": 3, "k": "D"}, {"id": 73, "s": "Social Studies", "q": "Which river is the longest river flowing through Pakistan?", "o": ["River Chenab", "River Ravi", "River Indus", "River Jhelum"], "a": 2, "k": "C"}, {"id": 74, "s": "Social Studies", "q": "Warsak Dam is constructed on which river near Peshawar?", "o": ["River Kabul", "River Swat", "River Kurram", "River Indus"], "a": 0, "k": "A"}, {"id": 75, "s": "Social Studies", "q": "The historic Takht-i-Bahi Buddhist monastery is located in district:", "o": ["Peshawar", "Mardan", "Swat", "Charsadda"], "a": 1, "k": "B"}, {"id": 76, "s": "Social Studies", "q": "Pakistan shares its longest international border with which country?", "o": ["Iran", "India", "China", "Afghanistan"], "a": 3, "k": "D"}, {"id": 77, "s": "Social Studies", "q": "The Second Highest mountain peak in the world, K2, is in which range?", "o": ["Himalayas", "Hindu Kush", "Sulaiman Range", "Karakoram Range"], "a": 3, "k": "D"}, {"id": 78, "s": "Social Studies", "q": "The 1973 Constitution of Pakistan established what form of government?", "o": ["Confederal", "Federal Parliamentary", "Presidential", "Unitary"], "a": 1, "k": "B"}, {"id": 79, "s": "Social Studies", "q": "In which city is the headquarters of the Khyber Pakhtunkhwa Assembly located?", "o": ["Peshawar", "Bannu", "Abbottabad", "Mardan"], "a": 0, "k": "A"}, {"id": 80, "s": "Social Studies", "q": "Which desert lies in the southeastern part of Sindh province?", "o": ["Cholistan Desert", "Kharan Desert", "Thar Desert", "Thal Desert"], "a": 2, "k": "C"}, {"id": 81, "s": "Pedagogy", "q": "Which domain of Bloom's Taxonomy deals with feelings, values, and attitudes?", "o": ["Psychomotor domain", "Affective domain", "Physical domain", "Cognitive domain"], "a": 1, "k": "B"}, {"id": 82, "s": "Pedagogy", "q": "In educational research, a test that measures what it claims to measure has high:", "o": ["Validity", "Reliability", "Usability", "Objectivity"], "a": 0, "k": "A"}, {"id": 83, "s": "Pedagogy", "q": "Which learning theory emphasizes rewards, punishments, and conditioning?", "o": ["Humanism", "Cognitivism", "Behaviorism", "Constructivism"], "a": 2, "k": "C"}, {"id": 84, "s": "Pedagogy", "q": "Who developed the theory of Multiple Intelligences?", "o": ["B. F. Skinner", "Edward Thorndike", "Jean Piaget", "Howard Gardner"], "a": 3, "k": "D"}, {"id": 85, "s": "Pedagogy", "q": "Scaffolding in Vygotsky's theory refers to:", "o": ["Memorizing textbooks", "Punishing wrong answers", "Annual standardized grading", "Temporary support withdrawn as learner gains independence"], "a": 3, "k": "D"}, {"id": 86, "s": "Pedagogy", "q": "The term 'Curriculum' encompasses:", "o": ["All planned learning experiences inside and outside school", "Only classroom lectures", "Only exam dates", "Only the textbook"], "a": 0, "k": "A"}, {"id": 87, "s": "Pedagogy", "q": "A diagnostic test is specifically designed to:", "o": ["Award annual medals", "Identify students' specific learning difficulties", "Finalize admissions", "Rank schools nationally"], "a": 1, "k": "B"}, {"id": 88, "s": "Pedagogy", "q": "According to Herbart's lesson plan steps, which step comes FIRST?", "o": ["Generalization", "Presentation", "Preparation", "Application"], "a": 2, "k": "C"}, {"id": 89, "s": "Pedagogy", "q": "Positive classroom discipline focuses mainly on:", "o": ["Encouraging desirable behavior proactively", "Ignoring misbehavior", "Corporal punishment", "Humiliating students"], "a": 0, "k": "A"}, {"id": 90, "s": "Pedagogy", "q": "The process of giving consistent scores across different raters is called:", "o": ["Creativity", "Objectivity (inter-rater reliability)", "Validity", "Norm-referencing"], "a": 1, "k": "B"}, {"id": 91, "s": "General Knowledge — Pak Studies & Islamiat", "q": "The Objectives Resolution was passed by the Constituent Assembly on:", "o": ["14 August 1947", "23 March 1956", "12 March 1949", "11 September 1948"], "a": 2, "k": "C"}, {"id": 92, "s": "General Knowledge — Pak Studies & Islamiat", "q": "When did Pakistan become a nuclear power (Chagai tests)?", "o": ["6 September 1965", "14 August 1999", "23 March 1997", "28 May 1998"], "a": 3, "k": "D"}, {"id": 93, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Who wrote the lyrics of the National Anthem of Pakistan?", "o": ["Faiz Ahmad Faiz", "Ahmad G. Chagla", "Hafeez Jalandhari", "Allama Iqbal"], "a": 2, "k": "C"}, {"id": 94, "s": "General Knowledge — Pak Studies & Islamiat", "q": "The Simla Deputation met Viceroy Lord Minto in which year?", "o": ["1909", "1906", "1916", "1905"], "a": 1, "k": "B"}, {"id": 95, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Who was the first Prime Minister of Pakistan?", "o": ["Liaquat Ali Khan", "Muhammad Ali Bogra", "Zulfikar Ali Bhutto", "Khawaja Nazimuddin"], "a": 0, "k": "A"}, {"id": 96, "s": "General Knowledge — Pak Studies & Islamiat", "q": "How many total Juz (Paras) are in the Holy Quran?", "o": ["29 Juz", "32 Juz", "28 Juz", "30 Juz"], "a": 3, "k": "D"}, {"id": 97, "s": "General Knowledge — Pak Studies & Islamiat", "q": "The Treaty of Hudaybiyyah was signed in which year of Hijrah?", "o": ["8 AH", "4 AH", "2 AH", "6 AH"], "a": 3, "k": "D"}, {"id": 98, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Which Prophet (AS) is known as 'Kaleemullah' (One who spoke with Allah)?", "o": ["Hazrat Isa (AS)", "Hazrat Musa (AS)", "Hazrat Nuh (AS)", "Hazrat Ibrahim (AS)"], "a": 1, "k": "B"}, {"id": 99, "s": "General Knowledge — Pak Studies & Islamiat", "q": "How many Makki Surahs are in the standard Madinah Mushaf?", "o": ["86 Surahs", "92 Surahs", "78 Surahs", "28 Surahs"], "a": 0, "k": "A"}, {"id": 100, "s": "General Knowledge — Pak Studies & Islamiat", "q": "Who compiled the Holy Quran into a single book form during his Caliphate?", "o": ["Hazrat Umar (RA)", "Hazrat Muawiyah (RA)", "Hazrat Abu Bakr Siddique (RA)", "Hazrat Ali (RA)"], "a": 2, "k": "C"}]}};
+const LETTERS = ["A", "B", "C", "D"];
+let currentKey = null;
+let qs = [];
+let answers = {};
+let marked = new Set();
+let curIdx = 0;
+let timeLeft = 90 * 60;
+let timerId = null;
+
+function applyTheme(t) {
+  document.documentElement.style.setProperty("--accent", t.accent);
+  document.documentElement.style.setProperty("--accent2", t.accent2);
+  document.documentElement.style.setProperty("--soft", t.soft);
+}
+
+function startTest(key) {
+  currentKey = key;
+  const t = TESTS[key];
+  applyTheme(t);
+  qs = t.questions;
+  answers = {};
+  marked = new Set();
+  curIdx = 0;
+  timeLeft = 90 * 60;
+
+  document.getElementById("homeView").style.display = "none";
+  document.getElementById("resultView").style.display = "none";
+  document.getElementById("testView").style.display = "block";
+  document.getElementById("palTitle").textContent = t.short + " — Palette (1–100)";
+
+  const tp = document.getElementById("timerPill");
+  tp.style.display = "inline-block";
+  tp.classList.remove("warn");
+  updateTimerUI();
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(timerId);
+      submitTest();
+    }
+  }, 1000);
+
+  buildPalette();
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
+  const s = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
+  const tp = document.getElementById("timerPill");
+  tp.textContent = m + ":" + s;
+  if (timeLeft <= 300) tp.classList.add("warn");
+}
+
+function buildPalette() {
+  const grid = document.getElementById("palGrid");
+  grid.innerHTML = "";
+  qs.forEach((q, i) => {
+    const b = document.createElement("button");
+    b.className = "pal-btn";
+    b.id = "pal-" + i;
+    b.textContent = q.id;
+    b.onclick = () => { curIdx = i; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function refreshPalette() {
+  let ansCount = 0;
+  qs.forEach((q, i) => {
+    const b = document.getElementById("pal-" + i);
+    if (!b) return;
+    b.className = "pal-btn";
+    if (marked.has(i)) b.classList.add("rev");
+    else if (answers[i] !== undefined) b.classList.add("ans");
+    if (i === curIdx) b.classList.add("cur");
+    if (answers[i] !== undefined) ansCount++;
+  });
+  document.getElementById("cntAns").textContent = ansCount;
+  document.getElementById("cntRev").textContent = marked.size;
+  document.getElementById("cntLeft").textContent = qs.length - ansCount;
+}
+
+function renderQuestion() {
+  const q = qs[curIdx];
+  document.getElementById("secChip").textContent = q.s;
+  document.getElementById("qProgress").textContent = "Question " + q.id + " of " + qs.length;
+  document.getElementById("qText").textContent = "Q" + q.id + ". " + q.q;
+
+  const list = document.getElementById("optList");
+  list.innerHTML = "";
+  q.o.forEach((optText, oi) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn" + (answers[curIdx] === oi ? " selected" : "");
+    btn.innerHTML = '<span class="opt-key">' + LETTERS[oi] + '</span><span>' + escapeHtml(optText) + '</span>';
+    btn.onclick = () => {
+      answers[curIdx] = oi;
+      renderQuestion();
+    };
+    list.appendChild(btn);
+  });
+
+  document.getElementById("prevBtn").disabled = (curIdx === 0);
+  document.getElementById("nextBtn").textContent = (curIdx === qs.length - 1) ? "Review / Submit" : "Next →";
+  document.getElementById("revBtn").textContent = marked.has(curIdx) ? "Unmark Review" : "Mark Review";
+  refreshPalette();
+}
+
+function go(delta) {
+  if (delta === 1 && curIdx === qs.length - 1) {
+    confirmSubmit();
+    return;
+  }
+  curIdx = Math.max(0, Math.min(qs.length - 1, curIdx + delta));
+  renderQuestion();
+}
+
+function toggleReview() {
+  if (marked.has(curIdx)) marked.delete(curIdx);
+  else marked.add(curIdx);
+  renderQuestion();
+}
+
+function clearChoice() {
+  delete answers[curIdx];
+  renderQuestion();
+}
+
+function confirmSubmit() {
+  const unanswered = qs.length - Object.keys(answers).length;
+  const msg = unanswered > 0
+    ? "You have " + unanswered + " unanswered question(s). Submit test now?"
+    : "Submit your completed test and view your score?";
+  if (confirm(msg)) submitTest();
+}
+
+function backHome() {
+  clearInterval(timerId);
+  document.getElementById("timerPill").style.display = "none";
+  document.getElementById("testView").style.display = "none";
+  document.getElementById("resultView").style.display = "none";
+  document.getElementById("homeView").style.display = "block";
+  applyTheme(TESTS.pst);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function submitTest() {
+  clearInterval(timerId);
+  document.getElementById("timerPill").style.display = "none";
+  const t = TESTS[currentKey];
+  const takenSec = Math.max(0, 90 * 60 - timeLeft);
+  const tm = String(Math.floor(takenSec / 60)).padStart(2, "0");
+  const ts = String(takenSec % 60).padStart(2, "0");
+
+  let right = 0, wrong = 0, skip = 0;
+  const secStats = {};
+  qs.forEach((q, i) => {
+    if (!secStats[q.s]) secStats[q.s] = { ok: 0, tot: 0 };
+    secStats[q.s].tot++;
+    if (answers[i] === undefined) skip++;
+    else if (answers[i] === q.a) { right++; secStats[q.s].ok++; }
+    else wrong++;
+  });
+
+  const name = document.getElementById("studentName").value.trim();
+  document.getElementById("resTestName").textContent = t.title.toUpperCase();
+  document.getElementById("resStudent").textContent = name ? name : "Candidate Score Report";
+  document.getElementById("resScore").textContent = right + " / " + qs.length;
+  document.getElementById("resPct").textContent = right + "%  •  Time Taken: " + tm + ":" + ts;
+
+  const st = document.getElementById("resStatus");
+  if (right >= 50) {
+    st.className = "status-pill status-pass";
+    st.textContent = "QUALIFIED (50%+ ETEA Threshold)";
+  } else {
+    st.className = "status-pill status-fail";
+    st.textContent = "NEEDS PRACTICE (Below 50%)";
+  }
+
+  document.getElementById("stRight").textContent = right;
+  document.getElementById("stWrong").textContent = wrong;
+  document.getElementById("stSkip").textContent = skip;
+  document.getElementById("stTotal").textContent = qs.length;
+
+  const bd = document.getElementById("secBreakdown");
+  bd.innerHTML = "";
+  Object.entries(secStats).forEach(([sec, v]) => {
+    const pct = Math.round((v.ok / v.tot) * 100);
+    bd.innerHTML += '<div class="sec-row"><div class="sec-row-top"><span>' + escapeHtml(sec) + '</span><span>' + v.ok + '/' + v.tot + ' (' + pct + '%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+  });
+
+  const shareText = encodeURIComponent(
+    "Assalamu Alaikum! I scored " + right + "/100 (" + right + "%) in " + t.title +
+    (name ? " — " + name : "") +
+    ". Time: " + tm + ":" + ts + " | Zahoor Ali Mehdi (@zahooralimehdi)"
+  );
+  document.getElementById("waShareBtn").href = "https://wa.me/923431967009?text=" + shareText;
+
+  document.getElementById("testView").style.display = "none";
+  document.getElementById("resultView").style.display = "block";
+  renderReview("all");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReview(mode) {
+  const box = document.getElementById("reviewList");
+  box.innerHTML = "";
+  qs.forEach((q, i) => {
+    const u = answers[i];
+    const state = (u === undefined) ? "skip" : (u === q.a ? "correct" : "wrong");
+    if (mode !== "all" && mode !== state) return;
+    const cls = state === "correct" ? "ok" : (state === "wrong" ? "bad" : "skip");
+    const yourTxt = u === undefined ? "Unanswered" : LETTERS[u] + ") " + q.o[u];
+    const corrTxt = LETTERS[q.a] + ") " + q.o[q.a];
+    box.innerHTML +=
+      '<div class="rev-item ' + cls + '">' +
+        '<div class="rev-q">Q' + q.id + '. ' + escapeHtml(q.q) + '</div>' +
+        '<div class="rev-meta">' +
+          '<span style="color:#475569">Section: ' + escapeHtml(q.s) + '</span>' +
+          '<span style="color:' + (state === "correct" ? "#15803d" : "#b91c1c") + '">Your Answer: ' + escapeHtml(yourTxt) + '</span>' +
+          '<span style="color:#15803d">Correct Key: ' + escapeHtml(corrTxt) + '</span>' +
+        '</div>' +
+      '</div>';
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+</script>
+<script>window.addEventListener('DOMContentLoaded', () => startTest('pst'));</script>
+</body>
+</html>
